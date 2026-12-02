@@ -114,7 +114,7 @@ header { display: grid; gap: 14px; border-bottom: 1px solid var(--line); padding
 .ex .n { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .06em; }
 
 /* fasi */
-.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; }
 .phase { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--title); padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
 .phase.later { border-top-color: var(--muted); }
 .phase header { border: 0; padding: 0; gap: 4px; }
@@ -122,9 +122,11 @@ header { display: grid; gap: 14px; border-bottom: 1px solid var(--line); padding
 .phase h3 { font-size: 17px; }
 .phase ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: grid; gap: 3px; }
 .phase .lbl { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { border: 1.5px dashed var(--muted); padding: 2px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.chip.text { border-style: solid; border-color: var(--line); color: var(--muted); }
+.qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.qs li { display: grid; grid-template-columns: 38px 1fr; gap: 8px; font-size: 13.5px; line-height: 1.4; align-items: start; }
+.qs .q { border: 1.5px dashed var(--muted); text-align: center; font-size: 12px; font-weight: 700; color: var(--title); padding: 1px 0; font-variant-numeric: tabular-nums; }
+.qs .q.text { border-style: solid; border-color: var(--line); color: var(--muted); }
+.qs small { color: var(--muted); font-size: 12px; }
 .count { font-size: 13px; color: var(--title); font-weight: 700; }
 
 footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 12.5px; color: var(--muted); display: grid; gap: 6px; }
@@ -142,6 +144,10 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
   .scroll { overflow: visible; border: 0; }
   .scroll svg { min-width: 0; }
   .cycle, .phase, .ex, .stat, .step, .scroll { break-inside: avoid; }
+  .phases { display: block; }
+  #h-esempio { break-before: page; }
+  .steps { break-inside: avoid; }
+  .phase { margin-bottom: 14px; }
   #h-mappa, #h-cicli, #h-fasi { break-before: page; }
   h2 { break-after: avoid; }
 }
@@ -170,7 +176,7 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
     <span><i class="lg-done"></i>deciso, scritto in specifica</span>
     <span><i class="lg-open"></i>aperto o da definire</span>
     <span><em class="lg-badge">Fase 1</em>quando si costruisce</span>
-    <span>I numeri come <b>14</b> o <b>L7</b> rimandano al documento stampato.</span>
+    <span>I numeri come <b>14</b> o <b>L7</b> sono domande aperte, spiegate una per una nella sezione delle fasi.</span>
   </div>
 </header>
 
@@ -334,7 +340,7 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
       </g>
     </svg>
   </div>
-  <p class="muted" style="font-size:13px">Il documento fuori progetto (qualità, HR, direzione) è lo stesso oggetto Documento senza progetto: la prima revisione si crea direttamente, le successive solo con un ECN. La sanatoria dei documenti esistenti non compare nella figura: è un modo di popolare questi stessi oggetti (Fase 4, voce F2).</p>
+  <p class="muted" style="font-size:13px">Il documento fuori progetto (qualità, HR, direzione) è lo stesso oggetto Documento senza progetto: la prima revisione si crea direttamente, le successive solo con un ECN. La sanatoria dei documenti esistenti non compare nella figura: è un modo di popolare questi stessi oggetti (Fase 4). Le domande indicate con "da decidere" sono spiegate nella sezione delle fasi, più sotto.</p>
 </section>
 
 <section aria-labelledby="h-cicli">
@@ -430,6 +436,7 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
 <section aria-labelledby="h-fasi">
   <h2 id="h-fasi">Come arrivare in fondo: quattro fasi</h2>
   <p>Proposta, da confermare. Ogni fase si costruisce e si prova prima di iniziare la successiva. Per partire con una fase basta chiudere le decisioni che la riguardano, non tutte.</p>
+  <p class="muted" style="font-size:13px">Numero tratteggiato: serve una tua scelta. Numero con bordo pieno: basta approvare. Ogni domanda ha la spiegazione completa, con esempio e alternative, nel documento stampato allo stesso numero.</p>
   <div class="phases">
     <article class="phase">
       <header><span class="pn">Fase 1</span><h3>Nucleo</h3></header>
@@ -441,7 +448,20 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
         <li>audit log, Django Admin</li>
       </ul>
       <div class="lbl">Da decidere prima</div>
-      <div class="chips"><span class="chip text">1</span><span class="chip">12</span><span class="chip">14</span><span class="chip">15</span><span class="chip">16</span><span class="chip">17</span><span class="chip">18</span><span class="chip">L2</span><span class="chip">L5</span><span class="chip">L6</span><span class="chip">L7</span><span class="chip">L8</span></div>
+      <ul class="qs">
+        <li><span class="q">L2</span><span>Si può approvare una revisione senza nessun file?</span></li>
+        <li><span class="q">15</span><span>Si carica un file identico a uno già presente, ma con un altro nome: il sistema lo rifiuta o lo tiene doppio?</span></li>
+        <li><span class="q">16</span><span>Un file è usato dalle bozze di due autori diversi: chi può sostituirne il contenuto?</span></li>
+        <li><span class="q">17</span><span>Chi trova un file cercandolo nella libreria: tutti, o solo chi vede un documento che lo usa?</span></li>
+        <li><span class="q">L7</span><span>Chi può scaricare un file. <small>Si chiude insieme a 16 e 17.</small></span></li>
+        <li><span class="q">12</span><span>Sostituire un file usato solo da revisioni ormai superate richiede la deroga E5? Il contenuto vecchio si conserva?</span></li>
+        <li><span class="q">18</span><span>Per i documenti fuori progetto, chi vede le revisioni superate e i documenti obsoleti?</span></li>
+        <li><span class="q">L6</span><span>Un approvatore o un membro CCB non c'è più: chi lo sostituisce, e come?</span></li>
+        <li><span class="q">L8</span><span>Django Admin solo in lettura, oppure il superuser può correggere o cancellare dati?</span></li>
+        <li><span class="q text">L5</span><span>Due approvatori decidono nello stesso istante. <small>Scelta tecnica, va solo confermata.</small></span></li>
+        <li><span class="q text">14</span><span>Un alias non può essere uguale al nome di un altro file. <small>Correzione di testo da approvare.</small></span></li>
+        <li><span class="q text">1</span><span>La sigla nel codice non è sempre quella dell'autore della revisione. <small>Correzione di testo da approvare.</small></span></li>
+      </ul>
       <div class="count">Quasi tutto il resto è già deciso.</div>
     </article>
     <article class="phase">
@@ -454,8 +474,16 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
         <li>deroghe E1, E2, E4</li>
       </ul>
       <div class="lbl">Da decidere prima</div>
-      <div class="chips"><span class="chip">4</span><span class="chip">9</span><span class="chip">10</span><span class="chip">11</span><span class="chip">L1</span><span class="chip">L3</span><span class="chip">L4</span></div>
-      <div class="count">Più le voci C e D dell'inventario.</div>
+      <ul class="qs">
+        <li><span class="q">L4</span><span>Chi propone un ECN può nominare sé stesso coordinatore e poi approvarlo da solo?</span></li>
+        <li><span class="q">L3</span><span>Quali condizioni deve avere un documento per entrare in un ECN? Per esempio non obsoleto, senza bozze aperte.</span></li>
+        <li><span class="q">L1</span><span>Una bozza che nessuno porterà avanti: come si chiude senza cancellarla?</span></li>
+        <li><span class="q">11</span><span>Una deroga toglie dal piano una voce che ha già prodotto una bozza: che fine fa la bozza?</span></li>
+        <li><span class="q">9</span><span>Come si ritira un documento fuori progetto che non serve più?</span></li>
+        <li><span class="q">4</span><span>Il ritardo su una data di consegna si misura sull'invio in approvazione o sull'approvazione?</span></li>
+        <li><span class="q">10</span><span>La deroga E1, che modifica una delibera, vale anche dopo che l'ECN è completato?</span></li>
+      </ul>
+      <div class="count">Più le voci C e D dell'inventario: ECN, CCB, progetti.</div>
     </article>
     <article class="phase later">
       <header><span class="pn">Fase 3</span><h3>Riutilizzabili e derivati</h3></header>
@@ -466,7 +494,14 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
         <li>deroghe E3 ed E6</li>
       </ul>
       <div class="lbl">Da decidere prima</div>
-      <div class="chips"><span class="chip">2</span><span class="chip">3</span><span class="chip">5</span><span class="chip">6</span><span class="chip">7</span><span class="chip">8</span></div>
+      <ul class="qs">
+        <li><span class="q">3</span><span>Quando l'esito è "derivato", la CCB vota un piano già preparato dal coordinatore, o lo scrive lei?</span></li>
+        <li><span class="q">8</span><span>Se la Telecamera contiene l'Ottica, Telecamera-Beta contiene ancora l'Ottica? Si può escluderla?</span></li>
+        <li><span class="q">5</span><span>Si annulla un derivato con la deroga E6: che fine fanno i suoi documenti e l'ECN che lo ha creato?</span></li>
+        <li><span class="q">6</span><span>Un derivato non ancora valido può già essere usato o derivato da altri progetti?</span></li>
+        <li><span class="q">7</span><span>Un derivato può nascere in un padre che non conteneva l'originale? Il nuovo collegamento tiene l'etichetta del vecchio?</span></li>
+        <li><span class="q">2</span><span>L'autore originale ha lasciato l'azienda: la copia nel derivato può prendere la sigla di un altro?</span></li>
+      </ul>
       <div class="count">La parte più complessa: meglio deciderla con il nucleo già in uso.</div>
     </article>
     <article class="phase later">
@@ -478,11 +513,13 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
         <li>notifiche ed email</li>
       </ul>
       <div class="lbl">Da decidere prima</div>
-      <div class="chips"><span class="chip">13</span><span class="chip">Sanatoria: 4 scelte</span><span class="chip">7 sotto-domande</span></div>
+      <ul class="qs">
+        <li><span class="q">S</span><span>Sanatoria: si attiva solo con una deroga dedicata? La revisione storica nasce già approvata? Gli ex dipendenti diventano utenti disattivati con la loro sigla? Le date storiche stanno sull'oggetto stesso? <small>Più 7 domande minori.</small></span></li>
+        <li><span class="q">13</span><span>File firmati: quando si collegano a una revisione, passano alla revisione successiva, si copiano nel derivato?</span></li>
+      </ul>
       <div class="count">La sanatoria serve prima di andare in produzione.</div>
     </article>
   </div>
-  <p class="muted" style="font-size:13px">Riquadro tratteggiato: richiede una tua scelta. Riquadro pieno: solo una correzione di testo da approvare.</p>
 </section>
 
 <footer>
