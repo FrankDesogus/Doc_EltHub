@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mappa Documentale v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: una colonna leggibile; diagrammi larghi con scorrimento orizzontale proprio. Colori e carattere dal marchio ELTHUB. */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --fg: #242930;
+  --title: #000226;
+  --muted: #667085;
+  --line: #d6dee3;
+  --accent: #09abd4;
+  --on-accent: #000226;
+  --ink: #000226;
+  --on-ink: #ffffff;
+  --link: #0e7ab2;
+  --soft: #f2f2f2;
+  --font: Arial, Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000226; --surface: #0a0e3c; --fg: #fafafa; --title: #ffffff; --muted: #c3ccd6;
+    --line: #2b316b; --accent: #00c4e8; --on-accent: #000226; --ink: #00c4e8; --on-ink: #000226;
+    --link: #fafafa; --soft: #0d1247; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000226; --surface: #0a0e3c; --fg: #fafafa; --title: #ffffff; --muted: #c3ccd6;
+  --line: #2b316b; --accent: #00c4e8; --on-accent: #000226; --ink: #00c4e8; --on-ink: #000226;
+  --link: #fafafa; --soft: #0d1247; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 44px; }
+h1, h2, h3 { color: var(--title); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: 30px; }
+h2 { font-size: 21px; display: flex; align-items: baseline; gap: 12px; }
+h2::before { content: ""; width: 18px; height: 4px; background: var(--accent); flex: none; transform: translateY(-5px); }
+h3 { font-size: 15px; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--muted); }
+section { display: grid; gap: 16px; min-width: 0; }
+
+/* intestazione */
+header { display: grid; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 22px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); padding: 10px 14px; display: grid; gap: 2px; min-width: 150px; }
+.stat b { color: var(--title); font-size: 22px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12.5px; color: var(--muted); }
+
+/* legenda */
+.legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); align-items: center; }
+.legend i { display: inline-block; width: 26px; height: 14px; vertical-align: -2px; margin-right: 6px; }
+.lg-done { background: var(--surface); border: 2px solid var(--title); }
+.lg-open { border: 2px dashed var(--muted); }
+.lg-badge { background: var(--ink); color: var(--on-ink); font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 6px; margin-right: 6px; }
+
+/* percorso */
+.path { display: flex; flex-wrap: wrap; gap: 0; }
+.step { flex: 1 1 140px; min-width: 0; padding: 12px 14px 14px; border-top: 4px solid var(--line); display: grid; gap: 4px; position: relative; }
+.step.done { border-top-color: var(--title); }
+.step.now { border-top-color: var(--accent); background: var(--surface); }
+.step b { color: var(--title); font-size: 14px; }
+.step span { font-size: 12.5px; color: var(--muted); }
+.here { position: absolute; top: -26px; left: 12px; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 700; padding: 2px 8px; letter-spacing: .04em; text-transform: uppercase; }
+
+/* diagrammi */
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); }
+.scroll svg { display: block; min-width: 820px; width: 100%; height: auto; }
+.box { fill: var(--surface); stroke: var(--title); stroke-width: 1.6; }
+.box.side { stroke: var(--muted); stroke-dasharray: 5 4; }
+.t-title { fill: var(--title); font: 700 15px var(--font); }
+.t-body { fill: var(--fg); font: 12.5px var(--font); }
+.t-open { fill: var(--muted); font: italic 11.5px var(--font); }
+.badge { fill: var(--ink); }
+.t-badge { fill: var(--on-ink); font: 700 11px var(--font); }
+.edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.t-edge { fill: var(--muted); font: 12px var(--font); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.arrow { fill: var(--muted); }
+.tree-node { fill: var(--surface); stroke: var(--title); stroke-width: 1.6; }
+.tree-node.new { stroke: var(--accent); stroke-width: 2.4; }
+.tree-node.reuse { fill: var(--soft); }
+.t-node { fill: var(--title); font: 700 13px var(--font); }
+.t-cap { fill: var(--muted); font: 12px var(--font); }
+.t-head { fill: var(--title); font: 700 14px var(--font); }
+
+/* cicli di vita */
+.cycles { display: grid; gap: 12px; }
+.cycle { background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: start; }
+.cycle h3 { padding-top: 5px; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; min-width: 0; }
+.st { border: 1.6px solid var(--title); color: var(--title); padding: 4px 10px; font-size: 13px; font-weight: 700; background: var(--surface); white-space: nowrap; }
+.st.end { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.st.open { border-style: dashed; border-color: var(--muted); color: var(--muted); font-weight: 400; }
+.ar { color: var(--muted); font-size: 15px; padding: 0 2px; }
+.note { flex-basis: 100%; font-size: 12.5px; color: var(--muted); }
+
+/* esempio */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; counter-reset: s; }
+.ex { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; display: grid; gap: 4px; min-width: 0; }
+.ex b { color: var(--title); font-size: 13.5px; }
+.ex span { font-size: 13px; }
+.ex .n { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .06em; }
+
+/* fasi */
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.phase { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--title); padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.phase.later { border-top-color: var(--muted); }
+.phase header { border: 0; padding: 0; gap: 4px; }
+.phase .pn { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.phase h3 { font-size: 17px; }
+.phase ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: grid; gap: 3px; }
+.phase .lbl { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1.5px dashed var(--muted); padding: 2px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip.text { border-style: solid; border-color: var(--line); color: var(--muted); }
+.count { font-size: 13px; color: var(--title); font-weight: 700; }
+
+footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 12.5px; color: var(--muted); display: grid; gap: 6px; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
+
+@page { size: A4; margin: 12mm; }
+@media print {
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --bg: #ffffff; --surface: #ffffff; --fg: #242930; --title: #000226; --muted: #667085;
+    --line: #d6dee3; --accent: #09abd4; --on-accent: #000226; --ink: #000226; --on-ink: #ffffff;
+    --link: #0e7ab2; --soft: #f2f2f2; color-scheme: light;
+  }
+  body { padding: 0; font-size: 12.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { gap: 26px; max-width: none; }
+  .scroll { overflow: visible; border: 0; }
+  .scroll svg { min-width: 0; }
+  .cycle, .phase, .ex, .stat, .step, .scroll { break-inside: avoid; }
+  #h-mappa, #h-cicli, #h-fasi { break-before: page; }
+  h2 { break-after: avoid; }
+}
+@media (max-width: 560px) {
+  h1 { font-size: 25px; }
+  .cycle { grid-template-columns: 1fr; gap: 6px; }
+  .cycle h3 { padding-top: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">ELT Hub · ricostruzione del Documentale</div>
+  <h1>Il nuovo Documentale in una pagina</h1>
+  <p>Com'è fatto il sistema nuovo secondo la specifica, a che punto siamo e cosa resta da decidere, in ordine di quando serve. Nessuna riga di codice è ancora scritta: questa è la struttura che il codice dovrà seguire.</p>
+  <div class="stats">
+    <div class="stat"><b>101</b><span>regole nella specifica</span></div>
+    <div class="stat"><b>18</b><span>punti di coerenza da chiudere</span></div>
+    <div class="stat"><b>8</b><span>lacune dal vecchio codice</span></div>
+    <div class="stat"><b>0</b><span>righe di codice nuovo</span></div>
+  </div>
+  <div class="legend">
+    <span><i class="lg-done"></i>deciso, scritto in specifica</span>
+    <span><i class="lg-open"></i>aperto o da definire</span>
+    <span><em class="lg-badge">Fase 1</em>quando si costruisce</span>
+    <span>I numeri come <b>14</b> o <b>L7</b> rimandano al documento stampato.</span>
+  </div>
+</header>
+
+<section aria-labelledby="h-percorso">
+  <h2 id="h-percorso">A che punto siamo</h2>
+  <div class="path" style="margin-top:22px">
+    <div class="step done"><b>Brainstorming</b><span>28/09 – 05/10</span></div>
+    <div class="step done"><b>Specifica</b><span>101 regole, 05/10</span></div>
+    <div class="step done"><b>Verifica di coerenza</b><span>19/10</span></div>
+    <div class="step now"><span class="here">sei qui</span><b>Decisioni</b><span>Sanatoria, 18 punti, 8 lacune, inventario A–G</span></div>
+    <div class="step"><b>Modello dati</b><span>entità, campi, vincoli</span></div>
+    <div class="step"><b>Codice, per fasi</b><span>solo backend, con test</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-mappa">
+  <h2 id="h-mappa">Il sistema in una figura</h2>
+  <p>Al centro la catena principale: un progetto contiene documenti, un documento ha revisioni, una revisione collega file. A destra ciò che cambia la struttura: ECN, piani e voci. A sinistra le parti di contorno.</p>
+  <div class="scroll" role="img" aria-label="Mappa delle entità del nuovo Documentale e delle loro relazioni">
+    <svg viewBox="0 0 1040 690" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="arrow" d="M0,0 L10,5 L0,10 z"/>
+        </marker>
+      </defs>
+
+      <!-- archi -->
+      <line class="edge" x1="300" y1="58" x2="383" y2="58" marker-end="url(#a)"/>
+      <text class="t-edge" x="342" y="50" text-anchor="middle">padre</text>
+      <line class="edge" x1="300" y1="96" x2="383" y2="96" marker-end="url(#a)"/>
+      <text class="t-edge" x="342" y="114" text-anchor="middle">figlio</text>
+
+      <line class="edge" x1="290" y1="226" x2="400" y2="132" marker-end="url(#a)"/>
+      <text class="t-edge" x="356" y="196" text-anchor="middle">del progetto</text>
+
+      <line class="edge" x1="520" y1="128" x2="520" y2="198" marker-end="url(#a)"/>
+      <text class="t-edge" x="530" y="168">contiene</text>
+      <line class="edge" x1="520" y1="308" x2="520" y2="378" marker-end="url(#a)"/>
+      <text class="t-edge" x="530" y="348">ha revisioni</text>
+      <line class="edge" x1="520" y1="488" x2="520" y2="558" marker-end="url(#a)"/>
+      <text class="t-edge" x="530" y="520">collega file</text>
+      <text class="t-edge" x="530" y="537">e file firmati</text>
+
+      <line class="edge" x1="300" y1="432" x2="383" y2="432" marker-end="url(#a)"/>
+      <text class="t-edge" x="342" y="424" text-anchor="middle">autore</text>
+
+      <line class="edge" x1="875" y1="128" x2="875" y2="198" marker-end="url(#a)"/>
+      <text class="t-edge" x="885" y="168">delibera</text>
+      <line class="edge" x1="875" y1="308" x2="875" y2="378" marker-end="url(#a)"/>
+      <text class="t-edge" x="885" y="348">contiene voci</text>
+
+      <line class="edge" x1="740" y1="226" x2="657" y2="122" marker-end="url(#a)"/>
+      <text class="t-edge" x="700" y="158" text-anchor="middle">descrive</text>
+      <line class="edge" x1="740" y1="408" x2="657" y2="300" marker-end="url(#a)"/>
+      <text class="t-edge" x="702" y="336" text-anchor="middle">crea, revisiona,</text>
+      <text class="t-edge" x="702" y="352" text-anchor="middle">elimina</text>
+      <line class="edge" x1="740" y1="610" x2="657" y2="470" marker-end="url(#a)"/>
+      <text class="t-edge" x="702" y="548" text-anchor="middle">approva</text>
+
+      <!-- colonna sinistra -->
+      <g>
+        <rect class="box" x="30" y="24" width="270" height="108"/>
+        <rect class="badge" x="232" y="34" width="58" height="20"/><text class="t-badge" x="261" y="48" text-anchor="middle">Fase 3</text>
+        <text class="t-title" x="44" y="52">Collegamento</text>
+        <text class="t-body" x="44" y="76">padre → figlio, con etichetta</text>
+        <text class="t-body" x="44" y="94">è così che un progetto si riusa</text>
+        <text class="t-open" x="44" y="118">da decidere: 2, 5, 6, 7, 8</text>
+      </g>
+      <g>
+        <rect class="box" x="30" y="204" width="270" height="108"/>
+        <rect class="badge" x="232" y="214" width="58" height="20"/><text class="t-badge" x="261" y="228" text-anchor="middle">Fase 4</text>
+        <text class="t-title" x="44" y="232">Documento cliente</text>
+        <text class="t-body" x="44" y="256">codice del cliente</text>
+        <text class="t-body" x="44" y="274">revisioni proprie, mai approvato</text>
+        <text class="t-body" x="44" y="292">da noi</text>
+      </g>
+      <g>
+        <rect class="box" x="30" y="384" width="270" height="108"/>
+        <rect class="badge" x="232" y="394" width="58" height="20"/><text class="t-badge" x="261" y="408" text-anchor="middle">Fase 1</text>
+        <text class="t-title" x="44" y="412">Utente</text>
+        <text class="t-body" x="44" y="436">sigla operatore di 2 cifre,</text>
+        <text class="t-body" x="44" y="454">mai riassegnata</text>
+        <text class="t-open" x="44" y="478">da decidere: 1 (solo testo)</text>
+      </g>
+      <g>
+        <rect class="box side" x="30" y="564" width="270" height="108"/>
+        <rect class="badge" x="232" y="574" width="58" height="20"/><text class="t-badge" x="261" y="588" text-anchor="middle">Fase 1</text>
+        <text class="t-title" x="44" y="592">Audit log e deroghe</text>
+        <text class="t-body" x="44" y="616">riguarda tutto: ogni azione</text>
+        <text class="t-body" x="44" y="634">importante, deroghe E1–E6 motivate</text>
+        <text class="t-open" x="44" y="658">da decidere: L8 (Django Admin)</text>
+      </g>
+
+      <!-- colonna centrale -->
+      <g>
+        <rect class="box" x="385" y="24" width="270" height="108"/>
+        <rect class="badge" x="587" y="34" width="58" height="20"/><text class="t-badge" x="616" y="48" text-anchor="middle">Fase 2</text>
+        <text class="t-title" x="399" y="52">Progetto</text>
+        <text class="t-body" x="399" y="76">codice …PROJ con la sigla</text>
+        <text class="t-body" x="399" y="94">del capoprogetto</text>
+        <text class="t-body" x="399" y="112">riutilizzabile: sì o no</text>
+      </g>
+      <g>
+        <rect class="box" x="385" y="204" width="270" height="108"/>
+        <rect class="badge" x="587" y="214" width="58" height="20"/><text class="t-badge" x="616" y="228" text-anchor="middle">Fase 1</text>
+        <text class="t-title" x="399" y="232">Documento</text>
+        <text class="t-body" x="399" y="256">codice aammgg · r · sigla · TIPO</text>
+        <text class="t-body" x="399" y="274">attivo o obsoleto, in un progetto</text>
+        <text class="t-body" x="399" y="292">o fuori progetto</text>
+        <text class="t-open" x="580" y="292">aperto: 9</text>
+      </g>
+      <g>
+        <rect class="box" x="385" y="384" width="270" height="108"/>
+        <rect class="badge" x="587" y="394" width="58" height="20"/><text class="t-badge" x="616" y="408" text-anchor="middle">Fase 1</text>
+        <text class="t-title" x="399" y="412">Revisione</text>
+        <text class="t-body" x="399" y="436">bozza → approvata → superata</text>
+        <text class="t-body" x="399" y="454">un solo autore, che vive qui</text>
+        <text class="t-open" x="399" y="478">da decidere: 18, L2</text>
+      </g>
+      <g>
+        <rect class="box" x="385" y="564" width="270" height="108"/>
+        <rect class="badge" x="587" y="574" width="58" height="20"/><text class="t-badge" x="616" y="588" text-anchor="middle">Fase 1</text>
+        <text class="t-title" x="399" y="592">File (libreria)</text>
+        <text class="t-body" x="399" y="616">nome e alias unici, hash,</text>
+        <text class="t-body" x="399" y="634">segnaposto; condiviso, mai copiato</text>
+        <text class="t-open" x="399" y="658">da decidere: 12, 13, 14–17, L7</text>
+      </g>
+
+      <!-- colonna destra -->
+      <g>
+        <rect class="box" x="740" y="24" width="270" height="108"/>
+        <rect class="badge" x="942" y="34" width="58" height="20"/><text class="t-badge" x="971" y="48" text-anchor="middle">Fase 2</text>
+        <text class="t-title" x="754" y="52">ECN</text>
+        <text class="t-body" x="754" y="76">proposta → istruttoria → decisione</text>
+        <text class="t-body" x="754" y="94">poi deciso, poi completato</text>
+        <text class="t-open" x="754" y="118">da decidere: 3, 10, L3, L4</text>
+      </g>
+      <g>
+        <rect class="box" x="740" y="204" width="270" height="108"/>
+        <rect class="badge" x="942" y="214" width="58" height="20"/><text class="t-badge" x="971" y="228" text-anchor="middle">Fase 2</text>
+        <text class="t-title" x="754" y="232">Piano</text>
+        <text class="t-body" x="754" y="256">di creazione, oppure delibera ECN</text>
+        <text class="t-body" x="754" y="274">descrive tutta la struttura</text>
+        <text class="t-open" x="754" y="298">da decidere: 11</text>
+      </g>
+      <g>
+        <rect class="box" x="740" y="384" width="270" height="108"/>
+        <rect class="badge" x="942" y="394" width="58" height="20"/><text class="t-badge" x="971" y="408" text-anchor="middle">Fase 2</text>
+        <text class="t-title" x="754" y="412">Voce di piano</text>
+        <text class="t-body" x="754" y="436">crea, revisiona, elimina,</text>
+        <text class="t-body" x="754" y="454">riutilizza, deriva, cliente</text>
+        <text class="t-open" x="754" y="478">da decidere: 4, L1</text>
+      </g>
+      <g>
+        <rect class="box" x="740" y="564" width="270" height="108"/>
+        <rect class="badge" x="942" y="574" width="58" height="20"/><text class="t-badge" x="971" y="588" text-anchor="middle">Fase 1</text>
+        <text class="t-title" x="754" y="592">Approvazione</text>
+        <text class="t-body" x="754" y="616">approvano solo gli approvatori</text>
+        <text class="t-body" x="754" y="634">indicati nella richiesta</text>
+        <text class="t-open" x="754" y="658">da decidere: L5, L6, voce B1</text>
+      </g>
+    </svg>
+  </div>
+  <p class="muted" style="font-size:13px">Il documento fuori progetto (qualità, HR, direzione) è lo stesso oggetto Documento senza progetto: la prima revisione si crea direttamente, le successive solo con un ECN. La sanatoria dei documenti esistenti non compare nella figura: è un modo di popolare questi stessi oggetti (Fase 4, voce F2).</p>
+</section>
+
+<section aria-labelledby="h-cicli">
+  <h2 id="h-cicli">Come cambiano stato</h2>
+  <div class="cycles">
+    <div class="cycle">
+      <h3>Revisione</h3>
+      <div class="flow">
+        <span class="st">bozza</span><span class="ar">→</span>
+        <span class="st">in approvazione</span><span class="ar">→</span>
+        <span class="st">approvata</span><span class="ar">→</span>
+        <span class="st end">superata</span>
+        <span class="note">Se rifiutata torna a correggersi come una bozza e si reinvia. Una sola revisione approvata corrente per documento.</span>
+      </div>
+    </div>
+    <div class="cycle">
+      <h3>Documento</h3>
+      <div class="flow">
+        <span class="st">attivo</span><span class="ar">→</span>
+        <span class="st end">obsoleto</span>
+        <span class="st open">annullato? (L1)</span>
+        <span class="note">Niente si cancella: un documento tolto da un progetto diventa obsoleto e resta nello storico. Fuori progetto non è ancora definito come ci si arriva (punto 9).</span>
+      </div>
+    </div>
+    <div class="cycle">
+      <h3>ECN</h3>
+      <div class="flow">
+        <span class="st">proposta</span><span class="ar">→</span>
+        <span class="st">istruttoria</span><span class="ar">→</span>
+        <span class="st">deciso</span><span class="ar">→</span>
+        <span class="st end">completato</span>
+        <span class="st">rifiutato</span>
+        <span class="note">Decide il coordinatore da solo oppure la CCB: approva, rifiuta, o risolve con un progetto derivato. Il piano parte subito alla decisione; l'ECN è completato quando tutte le voci sono concluse.</span>
+      </div>
+    </div>
+    <div class="cycle">
+      <h3>Voce di piano</h3>
+      <div class="flow">
+        <span class="st">da creare</span><span class="ar">→</span>
+        <span class="st">in bozza</span><span class="ar">→</span>
+        <span class="st">in approvazione</span><span class="ar">→</span>
+        <span class="st end">approvato</span>
+        <span class="note">Una voce "da eliminare" resta visibile come "sarà eliminato al completamento" e diventa obsoleta quando le altre voci dello stesso ECN sono concluse.</span>
+      </div>
+    </div>
+    <div class="cycle">
+      <h3>Progetto derivato</h3>
+      <div class="flow">
+        <span class="st">in corso</span><span class="ar">→</span>
+        <span class="st end">valido</span>
+        <span class="st open">annullato con E6 (5)</span>
+        <span class="note">Diventa valido quando tutte le sue voci sono concluse, e in quel momento sostituisce il vecchio figlio nel padre. Gli effetti dell'annullamento non sono ancora definiti.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-esempio">
+  <h2 id="h-esempio">Un esempio: Beta ha bisogno di una Telecamera diversa</h2>
+  <div class="scroll" role="img" aria-label="Prima e dopo: Alfa e Beta usano la Telecamera; dopo l'ECN Beta usa Telecamera-Beta">
+    <svg viewBox="0 0 1040 250" xmlns="http://www.w3.org/2000/svg">
+      <text class="t-head" x="40" y="34">Prima</text>
+      <rect class="tree-node" x="60" y="56" width="150" height="46"/><text class="t-node" x="135" y="84" text-anchor="middle">Alfa</text>
+      <rect class="tree-node" x="300" y="56" width="150" height="46"/><text class="t-node" x="375" y="84" text-anchor="middle">Beta</text>
+      <rect class="tree-node reuse" x="180" y="170" width="150" height="46"/><text class="t-node" x="255" y="198" text-anchor="middle">Telecamera</text>
+      <text class="t-cap" x="255" y="236" text-anchor="middle">riutilizzabile, uso identico</text>
+      <line class="edge" x1="135" y1="102" x2="235" y2="168" marker-end="url(#a)"/>
+      <line class="edge" x1="375" y1="102" x2="275" y2="168" marker-end="url(#a)"/>
+
+      <line class="edge" x1="500" y1="40" x2="500" y2="230" style="stroke-dasharray:4 5"/>
+      <text class="t-cap" x="520" y="130">ECN su Beta,</text>
+      <text class="t-cap" x="520" y="148">esito: derivato</text>
+
+      <text class="t-head" x="640" y="34">Dopo, a piano completato</text>
+      <rect class="tree-node" x="640" y="56" width="150" height="46"/><text class="t-node" x="715" y="84" text-anchor="middle">Alfa</text>
+      <rect class="tree-node" x="860" y="56" width="150" height="46"/><text class="t-node" x="935" y="84" text-anchor="middle">Beta</text>
+      <rect class="tree-node reuse" x="640" y="170" width="150" height="46"/><text class="t-node" x="715" y="198" text-anchor="middle">Telecamera</text>
+      <rect class="tree-node new" x="860" y="170" width="150" height="46"/><text class="t-node" x="935" y="198" text-anchor="middle">Telecamera-Beta</text>
+      <text class="t-cap" x="935" y="236" text-anchor="middle">derivato, codice proprio</text>
+      <line class="edge" x1="715" y1="102" x2="715" y2="168" marker-end="url(#a)"/>
+      <line class="edge" x1="935" y1="102" x2="935" y2="168" marker-end="url(#a)"/>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="ex"><span class="n">1 · PROPOSTA</span><b>Si apre un ECN su Beta</b><span>Il proponente sceglie il coordinatore tra chi ha il permesso.</span></div>
+    <div class="ex"><span class="n">2 · DECISIONE</span><b>"Risolvi con derivato"</b><span>La delibera dice in quale padre nasce, con quale capoprogetto e quale piano.</span></div>
+    <div class="ex"><span class="n">3 · MATERIALIZZAZIONE</span><b>Nasce Telecamera-Beta</b><span>Documenti invariati copiati già approvati sugli stessi file; bozze per quelli da revisionare.</span></div>
+    <div class="ex"><span class="n">4 · IN CORSO</span><b>Beta mostra ancora la Telecamera</b><span>Con l'avanzamento del derivato voce per voce.</span></div>
+    <div class="ex"><span class="n">5 · COMPLETAMENTO</span><b>Il figlio viene sostituito</b><span>Beta passa a Telecamera-Beta. Alfa non cambia.</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-fasi">
+  <h2 id="h-fasi">Come arrivare in fondo: quattro fasi</h2>
+  <p>Proposta, da confermare. Ogni fase si costruisce e si prova prima di iniziare la successiva. Per partire con una fase basta chiudere le decisioni che la riguardano, non tutte.</p>
+  <div class="phases">
+    <article class="phase">
+      <header><span class="pn">Fase 1</span><h3>Nucleo</h3></header>
+      <ul>
+        <li>utenti, sigle e codifica</li>
+        <li>documenti fuori progetto, prima revisione</li>
+        <li>revisioni e approvazioni</li>
+        <li>libreria file</li>
+        <li>audit log, Django Admin</li>
+      </ul>
+      <div class="lbl">Da decidere prima</div>
+      <div class="chips"><span class="chip text">1</span><span class="chip">12</span><span class="chip">14</span><span class="chip">15</span><span class="chip">16</span><span class="chip">17</span><span class="chip">18</span><span class="chip">L2</span><span class="chip">L5</span><span class="chip">L6</span><span class="chip">L7</span><span class="chip">L8</span></div>
+      <div class="count">Quasi tutto il resto è già deciso.</div>
+    </article>
+    <article class="phase">
+      <header><span class="pn">Fase 2</span><h3>Progetti ed ECN</h3></header>
+      <ul>
+        <li>progetti con piano di creazione</li>
+        <li>ECN, anche su documenti fuori progetto</li>
+        <li>voci crea, revisiona, elimina</li>
+        <li>deciso e completato, avanzamento</li>
+        <li>deroghe E1, E2, E4</li>
+      </ul>
+      <div class="lbl">Da decidere prima</div>
+      <div class="chips"><span class="chip">4</span><span class="chip">9</span><span class="chip">10</span><span class="chip">11</span><span class="chip">L1</span><span class="chip">L3</span><span class="chip">L4</span></div>
+      <div class="count">Più le voci C e D dell'inventario.</div>
+    </article>
+    <article class="phase later">
+      <header><span class="pn">Fase 3</span><h3>Riutilizzabili e derivati</h3></header>
+      <ul>
+        <li>collegamenti padre → figlio</li>
+        <li>riutilizza e crea un derivato</li>
+        <li>validità e sostituzione del figlio</li>
+        <li>deroghe E3 ed E6</li>
+      </ul>
+      <div class="lbl">Da decidere prima</div>
+      <div class="chips"><span class="chip">2</span><span class="chip">3</span><span class="chip">5</span><span class="chip">6</span><span class="chip">7</span><span class="chip">8</span></div>
+      <div class="count">La parte più complessa: meglio deciderla con il nucleo già in uso.</div>
+    </article>
+    <article class="phase later">
+      <header><span class="pn">Fase 4</span><h3>Completamento</h3></header>
+      <ul>
+        <li>documenti cliente</li>
+        <li>file firmati</li>
+        <li>sanatoria dei documenti esistenti</li>
+        <li>notifiche ed email</li>
+      </ul>
+      <div class="lbl">Da decidere prima</div>
+      <div class="chips"><span class="chip">13</span><span class="chip">Sanatoria: 4 scelte</span><span class="chip">7 sotto-domande</span></div>
+      <div class="count">La sanatoria serve prima di andare in produzione.</div>
+    </article>
+  </div>
+  <p class="muted" style="font-size:13px">Riquadro tratteggiato: richiede una tua scelta. Riquadro pieno: solo una correzione di testo da approvare.</p>
+</section>
+
+<footer>
+  <div>Fonti: <code>docs/v2/SPECIFICA.md</code> e <code>docs/v2/STATO_DECISIONI_2026-10-19_verificato.docx</code>, ramo <code>docs/v2-ricostruzione</code>, commit <code>88bb306</code>.</div>
+  <div>I numeri 1–18 sono le segnalazioni di coerenza, L1–L8 le lacune del vecchio codice, le lettere A–G le sezioni dell'inventario. Aggiornata al 02/12/2026.</div>
+</footer>
+
+</div>
+</body>
+</html>

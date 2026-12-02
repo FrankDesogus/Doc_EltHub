@@ -12,6 +12,7 @@ Questa cartella contiene tutto ciò che serve per ricostruire da zero il Documen
 6. `RIPRESA_LAVORI.md`: a che punto è la sessione 2, cosa resta da decidere e come riprendere su un altro PC. **Da leggere per primo se si riprende un lavoro interrotto.**
 7. `STATO_DECISIONI_2026-10-19_verificato.docx`: documento stampabile per il referente, con decisioni prese, scelte aperte e verifica di coerenza della specifica.
 8. `analisi/`: analisi del vecchio codice per ogni voce dell'inventario e risultati della verifica di coerenza. Materiale di lavoro, non regole.
+9. `MAPPA_PROGETTO.html` e `MAPPA_PROGETTO.pdf`: mappa grafica del sistema nuovo, dello stato dei lavori e della proposta di sviluppo in quattro fasi. Versione online: https://claude.ai/artifact/TeSystvsq9z71We8cJdPo9 (privata, account del referente). Le fasi sono una proposta non ancora confermata.
 
 ## Avvertenze per ogni sessione futura
 
