@@ -13,6 +13,7 @@ Questa cartella contiene tutto ciò che serve per ricostruire da zero il Documen
 7. `STATO_DECISIONI_2026-10-19_verificato.docx`: documento stampabile per il referente, con decisioni prese, scelte aperte e verifica di coerenza della specifica.
 8. `analisi/`: analisi del vecchio codice per ogni voce dell'inventario e risultati della verifica di coerenza. Materiale di lavoro, non regole.
 9. `MAPPA_PROGETTO.html` e `MAPPA_PROGETTO.pdf`: mappa grafica del sistema nuovo, dello stato dei lavori e della proposta di sviluppo in quattro fasi. Versione online: https://claude.ai/artifact/TeSystvsq9z71We8cJdPo9 (privata, account del referente). Le fasi sono una proposta non ancora confermata.
+10. `DOMANDE_APERTE.docx`: tutte le domande ancora da decidere, con spiegazioni ed esempi, da stampare e compilare: i 18 punti della verifica di coerenza, le 8 lacune del vecchio codice, la Sanatoria e le 51 voci dell'inventario. Stessa numerazione della mappa. Generato da `analisi/` con lo script `analisi/strumenti/genera_domande_aperte.js`.
 
 ## Avvertenze per ogni sessione futura
 
