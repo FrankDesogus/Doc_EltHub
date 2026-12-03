@@ -6,7 +6,7 @@ Termini con un significato preciso in questo progetto. Una sessione nuova li dev
 | --- | --- |
 | **Alias** | Nome alternativo, univoco, dato a un file della libreria. È un campo del file, non del collegamento. Il nome del file resta quello originale (R-FIL-4). |
 | **Autore** | Chi redige una revisione. Vive solo sulla revisione, è un solo campo e governa i permessi sulla bozza (sezione 10). |
-| **Azioni di emergenza** | Gruppo Django che raccoglie i permessi di deroga E1–E6. Ogni deroga ha motivazione obbligatoria, audit log e marcatore "in deroga". Pensato per sparire con il tempo (R-VIS-7). |
+| **Azioni di emergenza** | Gruppo Django che raccoglie i permessi di deroga E1–E7. Ogni deroga ha motivazione obbligatoria, audit log e marcatore "in deroga". Pensato per sparire con il tempo (R-VIS-7). |
 | **Capoprogetto** | Responsabile indicato su ogni progetto, nuovo o derivato. La sua sigla operatore forma il codice del progetto (R-COD-5). Non coincide necessariamente con chi crea il progetto o compila il piano. |
 | **CCB** | Change Control Board: commissione che vota gli ECN portati al voto. |
 | **Codice** | Identificativo automatico e immutabile di documenti e progetti: data, progressivo, sigla operatore, tipo (sezione 4). |
