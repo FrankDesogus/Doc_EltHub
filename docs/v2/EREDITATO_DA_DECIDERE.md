@@ -18,7 +18,7 @@ Valori per la colonna Decisione: **Tenere**, **Cambiare** (con nota), **Eliminar
 | A2 | Tipi documento | Circa 37 tipi aziendali e circa 40 tipi di progetto, acronimi di 4 caratteri con eccezioni (`INVOICE`, `DDT_`, suffissi con `_`). `documents/document_types.py` | Tenere come tabella configurabile, non come costanti nel codice, visto che la codifica cambierà. Correggere le eccezioni | |
 | A3 | Schema delle etichette di revisione | Numerico (00, 01…) o alfabetico (A, B…), scelto per documento. `documents/versioning.py` | Tenere | |
 | A4 | Stato "archiviato" | Esiste sia per documento sia per revisione | Valutare se serve oltre a "obsoleto" e "superato" | |
-| A5 | Responsabile del documento | Campo separato dall'autore, usato quasi solo dal vecchio flusso PDF | Eliminare: l'autore vive sulla revisione (R-AUT-1) | |
+| A5 | Responsabile del documento | Campo separato dall'autore, usato quasi solo dal vecchio flusso PDF | Eliminare: l'autore vive sulla revisione (R-AUT-1) | *Da confermare* (indicazione del 03/12/2026, non è una decisione): risulta già coperta da R-AUT-1, secondo cui l'autore vive solo sulla revisione. |
 | A6 | Descrizione, sommario delle modifiche, motivo del rifiuto | Presenti su documento e revisione | Tenere | |
 
 ## B. Approvazioni
@@ -45,7 +45,8 @@ Valori per la colonna Decisione: **Tenere**, **Cambiare** (con nota), **Eliminar
 | C7 | Applicabilità | Generale, futura, limitata con dettaglio obbligatorio, valutata dalla CCB | Rivalutare: con il piano esatto e i derivati potrebbe non servire più | |
 | C8 | Blocco in modifica | Campi "bloccato da" e "bloccato il" | Valutare: utile solo con più persone sulla stessa istruttoria | |
 | C9 | Allegati ECN | Presenti | Far confluire nella libreria file | |
-| C10 | Designazione del coordinatore | Il Quality Manager configura la CCB e sceglie coordinatore e membri | Da decidere insieme al punto aperto della sezione 3 della specifica | |
+| C10 | Designazione del coordinatore | Il Quality Manager configura la CCB e sceglie coordinatore e membri | Da decidere insieme al punto aperto della sezione 3 della specifica | **Deciso** (05/10/2026): il coordinatore lo designa il proponente alla creazione dell'ECN, tra gli utenti con il permesso di coordinare; riassegnabile fino alla decisione (`SPECIFICA.md` §3). Riportato il 03/12/2026. |
+| C-extra-1 | Un solo ECN aperto per documento | Vincolo introdotto nel vecchio codice, valido anche in stato approvato. `ecn/models.py` | Tenere | **Deciso** (05/10/2026): un documento non compare in più di un ECN aperto, fino al completamento (`SPECIFICA.md` R-ECN-7). Riportato il 03/12/2026. |
 
 ## D. Progetti e cartelle
 
@@ -64,7 +65,7 @@ Valori per la colonna Decisione: **Tenere**, **Cambiare** (con nota), **Eliminar
 | --- | --- | --- | --- | --- |
 | E-1 | Gruppi globali | Document Readers, Authors, Approvers, Auditors, Managers, Quality Manager, Quality Operator, Direction, ECN Proposers, Change Control Board. `documents/permissions.py`, `ecn/permissions.py` | Ridefinire da zero, con pochi gruppi e il gruppo "Azioni di emergenza" | |
 | E-2 | Permessi per cartella | 12 codici con effetto consenti o nega, ereditarietà alle sottocartelle, scadenza, per utente o gruppo. `projects/models.py`, `projects/resolver.py` | Tenere l'idea, semplificata, come modello unico per la visibilità dei progetti (R-VIS-2) | **Cambiare** (03/12/2026): due livelli. Visibilità globale per ruolo a progettisti, dirigenti, Qualità e Vendite, bozze e contenuto compresi (R-VIS-1). Per l'Ufficio Acquisti e gli altri uffici che lavorano solo su alcuni progetti, accesso per singolo progetto. R-VIS-3 vale per i riutilizzabili inclusi. La visibilità è di sola consultazione: il ruolo Acquisti non dà permessi su revisioni, invii in approvazione, approvazioni o rifiuti, né rende eleggibili come approvatori (B5). Riportato in R-VIS-2. Ancora aperti: elenco preciso degli uffici con accesso per progetto, capoprogetto fuori dai ruoli globali, assegnazione del permesso per le revisioni superate (E-7), dettagli del meccanismo per progetto (consenti/nega, ereditarietà, scadenza). |
-| E-3 | Ruoli legacy per cartella | Lettore, autore, approvatore, revisore, gestore, usati come ripiego | Eliminare: nel nuovo sistema non c'è nulla da migrare | |
+| E-3 | Ruoli legacy per cartella | Lettore, autore, approvatore, revisore, gestore, usati come ripiego | Eliminare: nel nuovo sistema non c'è nulla da migrare | *Da confermare* (indicazione del 03/12/2026, non è una decisione): risulta già coperta da R-SCO-5, perché senza migrazione non c'è nulla da convertire. |
 | E-4 | Superuser e staff | Il superuser supera ogni controllo. Lo staff dà solo accesso a Django Admin, senza privilegi applicativi | Tenere entrambe le regole | **Cambiare**, solo per le approvazioni delle revisioni (03/12/2026): il superuser non chiude né approva richieste di approvazione fuori dal ciclo ordinario (R-DOC-7); l'override del vecchio sistema non si porta. Il resto della voce (bypass dei controlli di accesso, staff, altri flussi come il voto CCB) resta da decidere. |
 | E-5 | Sigla operatore | Tabella separata collegata all'utente. `accounts/models.py` | Tenere | |
 
@@ -73,7 +74,7 @@ Valori per la colonna Decisione: **Tenere**, **Cambiare** (con nota), **Eliminar
 | # | Elemento | Vecchio sistema | Proposta | Decisione |
 | --- | --- | --- | --- | --- |
 | F1 | Audit log | Utente, azione, oggetto, modifiche in JSON, indirizzo IP, scritto a mano dai servizi. `auditlog/models.py` | Tenere, scritto dai servizi in un solo punto | |
-| F2 | Sanatoria | Registrazione di eventi storici retrodatati, con lotti, evidenze, interruttore di ambiente e permesso individuale. `auditlog/` | **Decisione importante.** Il database riparte da zero, quindi serve un modo per caricare i documenti esistenti. Scegliere tra sanatoria, import guidato, o caricamento manuale come documenti nuovi | |
+| F2 | Sanatoria | Registrazione di eventi storici retrodatati, con lotti, evidenze, interruttore di ambiente e permesso individuale. `auditlog/` | **Decisione importante.** Il database riparte da zero, quindi serve un modo per caricare i documenti esistenti. Scegliere tra sanatoria, import guidato, o caricamento manuale come documenti nuovi | **Decisione parziale** (05/10/2026, riportata il 03/12/2026): sanatoria passo per passo come nel vecchio sistema, riadattata al nuovo workflow (progetti da piano, revisioni da ECN, decisione e completamento); scartati l'import da foglio e il ricaricamento come documenti nuovi. Nessun obbligo di file per una revisione sanata (richiamato in R-DOC-8). ECN storici registrati come veri ECN in stato completato, con il loro piano. Contesto: il database del vecchio Documentale era fittizio, quindi non c'è nulla da esportare. Ancora aperti: S1–S11 (`analisi/inventario_F2_sanatoria.md`). |
 | F3 | Notifiche in-app | Campanella con avvisi su approvazioni ed ECN. `notifications/` | Rinviare a dopo il backend, ma definire subito quali eventi esistono | |
 | F4 | Email | Richiesta di approvazione, revisione approvata o rifiutata, eventi ECN: creazione, invio, coordinatore assegnato, voto, esito, esecuzione, chiusura. `notifications/services.py`, `ecn/notifications.py` | Tenere un elenco ridotto, da concordare | |
 

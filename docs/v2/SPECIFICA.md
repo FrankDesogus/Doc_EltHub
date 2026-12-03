@@ -18,7 +18,7 @@ Convenzioni:
 - **R-SCO-2** Non deve diventare un gestionale. Esclusi: firma digitale, OCR, motori di ricerca esterni, React o SPA, workflow engine generici, scadenzari e diagrammi di Gantt, import massivi non richiesti.
 - **R-SCO-3** Stack: Django 5.2 LTS, PostgreSQL in produzione, SQLite ammesso solo in sviluppo locale. Interfaccia futura con Django templates.
 - **R-SCO-4** Prima fase: **solo backend**. Modelli, servizi, permessi, audit log, test automatici. Django Admin è l'unica interfaccia provvisoria. Nessun template applicativo finché il dominio non è stabile.
-- **R-SCO-5** Database nuovo da zero: nessuna migrazione dei dati dal vecchio sistema. Il modo di caricare i documenti storici è da decidere (vedi `EREDITATO_DA_DECIDERE.md`, voce Sanatoria).
+- **R-SCO-5** Database nuovo da zero: nessuna migrazione dei dati dal vecchio sistema. I documenti storici dell'azienda si caricano con la sanatoria, passo per passo e riadattata al nuovo workflow: decisioni parziali del 05/10/2026 in `EREDITATO_DA_DECIDERE.md`, voce F2. I dettagli (S1–S11) sono ancora da decidere.
 
 ## 2. Principi
 
@@ -112,7 +112,7 @@ Il piano è **una struttura unica** usata in due contesti: il piano di creazione
   - autore assegnato: per le voci da revisionare il default è l'autore dell'ultima revisione approvata; per le voci da creare va sempre indicato;
   - data di consegna opzionale, formato gg/mm/aaaa;
   - riferimento opzionale al documento cliente da cui nasce la richiesta, con collegamento.
-- **R-PIA-6 Piano esatto.** Il piano dice esattamente cosa fare, né più né meno. Il progettista non lo modifica. Solo con un permesso d'emergenza (E1, E2) si corregge, con queste regole:
+- **R-PIA-6 Piano esatto.** Il piano dice esattamente cosa fare, né più né meno. Il progettista non lo modifica. Solo con un permesso d'emergenza (E1, E2) si corregge, con le regole che seguono. Per un ECN già deliberato esistono inoltre le due procedure di R-ECN-11, che non correggono la delibera originaria ma la chiudono o la sostituiscono come riferimento operativo. Regole della correzione:
   - in un derivato, una voce che passa da invariato a da revisionare crea una bozza sulla copia, senza toccare la versione approvata;
   - in un derivato, un documento già approvato tolto dal piano diventa obsoleto, mai cancellato;
   - in un ECN su un progetto esistente, un documento aggiunto come "da eliminare" segue R-ESE-3.
@@ -125,7 +125,7 @@ Quando un piano diventa esecutivo, cioè alla creazione del progetto o alla deci
 
 - **R-ESE-1 Da creare**: nuovo documento con codice staccato subito e sigla dell'autore assegnato. La prima revisione nasce in bozza, assegnata a quell'autore.
 - **R-ESE-2 Da revisionare**: nuova revisione in bozza, assegnata all'autore indicato, che eredita i collegamenti ai file della revisione di partenza.
-- **R-ESE-3 Da eliminare**: il documento resta valido e visibile. La sua voce del piano porta lo stato "sarà eliminato al completamento dell'ECN", che compare nell'avanzamento del progetto: è uno stato della voce, non del documento. Diventa obsoleto quando tutte le altre voci dello stesso ECN sono concluse. Se l'ECN contiene solo eliminazioni, diventa obsoleto alla decisione e l'ECN è concluso.
+- **R-ESE-3 Da eliminare**: il documento resta valido e visibile. La sua voce del piano porta lo stato "sarà eliminato al completamento dell'ECN", che compare nell'avanzamento del progetto: è uno stato della voce, non del documento. Diventa obsoleto quando tutte le altre voci dello stesso ECN sono concluse. Se l'ECN contiene solo eliminazioni, diventa obsoleto alla decisione e l'ECN è concluso. Un'eliminazione non ancora eseguita non si esegue se l'ECN viene chiuso parzialmente o se un aggiornamento approvato vi rinuncia (R-ECN-11).
 - **R-ESE-4 Derivato**, per ogni documento del progetto di origine, a partire dalla revisione approvata di origine indicata nel piano (R-PRJ-6), anche se nel frattempo l'originale ha una bozza aperta o una revisione più recente:
   - invariato: copia con codice nuovo e sigla dell'autore originale, che collega gli stessi file fisici, nata già approvata, con approvazione tracciata attraverso la delibera CCB o il piano di creazione. L'autore della revisione copiata è l'autore della revisione d'origine, non la persona la cui sigla compare nel codice della copia;
   - da revisionare: documento nel derivato con la sua bozza, che parte dai file dell'originale;
@@ -136,7 +136,7 @@ Quando un piano diventa esecutivo, cioè alla creazione del progetto o alla deci
 - **R-ESE-5 Riutilizza X**: crea il collegamento padre→figlio.
 - **R-ESE-6** Ogni documento va in approvazione per conto suo. Non esiste un'approvazione di gruppo.
 - **R-ESE-7** L'eliminazione è l'unica voce che aspetta le altre (R-ESE-3).
-- **R-ESE-8** Una bozza creata da un piano e poi rifiutata segue il normale ciclo di correzione e reinvio. Non riapre l'istruttoria dell'ECN e non ne cambia la delibera.
+- **R-ESE-8** Una bozza creata da un piano e poi rifiutata segue il normale ciclo di correzione e reinvio. Non riapre l'istruttoria dell'ECN e non ne cambia la delibera. La delibera cambia solo con E1 (R-PIA-6) o con le procedure di R-ECN-11.
 - **R-ESE-9** La materializzazione è atomica: o riesce tutta o non crea nulla. Vale anche per il limite dei codici giornalieri (R-COD-3).
 - **R-ESE-10 Documento cliente**: la voce crea il documento cliente, o la sua nuova revisione, che diventa attiva nel progetto in quel momento (R-CLI-4).
 
@@ -158,8 +158,10 @@ Quando un piano diventa esecutivo, cioè alla creazione del progetto o alla deci
   - **deciso**: l'istruttoria è chiusa e il piano è in esecuzione;
   - **completato**: tutte le voci del piano sono concluse.
 
+  Un ECN deliberato può anche chiudersi senza completarsi, con le procedure di R-ECN-11: chiusura parziale, oppure chiusura dell'originario quando viene approvato un ECN aggiornato. L'elenco completo degli stati e degli esiti dell'ECN resta da definire (`EREDITATO_DA_DECIDERE.md`, C1).
+
   L'avanzamento dell'ECN è visibile voce per voce. Nella prima fase del brainstorming si diceva che l'ECN "si chiude subito alla decisione": va inteso come chiusura dell'istruttoria. Le regole successive su eliminazioni e avanzamento richiedono che l'ECN resti seguibile fino al completamento.
-- **R-ECN-7** Un documento non può comparire in più di un ECN aperto contemporaneamente. "Aperto" vale fino al completamento (R-ECN-6), non solo fino alla decisione: finché la bozza nata da un ECN non è approvata e le eliminazioni differite non sono eseguite, nessun altro ECN può toccare quel documento. Così non esistono revisioni parallele dello stesso documento.
+- **R-ECN-7** Un documento non può comparire in più di un ECN aperto contemporaneamente. "Aperto" vale fino al completamento (R-ECN-6) o alla chiusura secondo R-ECN-11, non solo fino alla decisione: finché la bozza nata da un ECN non è approvata e le eliminazioni differite non sono eseguite, nessun altro ECN può toccare quel documento. Così non esistono revisioni parallele dello stesso documento.
   - **Origine di un derivato** (deciso il 03/12/2026). Usare un documento come origine di un derivato non è "toccarlo" ai fini di questa regola: la proposta e la materializzazione del derivato non creano revisioni del documento originale, ma documenti nuovi con codice proprio (R-ESE-4). Quindi si può avviare un ECN che crea un derivato destinato a Beta anche mentre un altro ECN sta revisionando un documento dell'originale condiviso. Il vincolo resta pieno per le voci che revisionano o eliminano il documento originale. Restano da decidere: due derivati concorrenti che vogliono sostituire lo stesso collegamento di Beta; un secondo ECN che riesamina una delibera precedente.
 - **R-ECN-8** Un ECN che revisiona un riutilizzabile senza derivare modifica il documento per tutti i progetti che lo usano. L'ECN mostra l'elenco dei progetti padre coinvolti.
 - **R-ECN-9 Eliminato**: l'ECN "semplice" autoapprovato dal proponente non esiste più.
@@ -345,9 +347,34 @@ Quando un piano diventa esecutivo, cioè alla creazione del progetto o alla deci
 - Stato sul collegamento padre→figlio, cioè "in uso" e "in preparazione".
 - Tutta l'interfaccia grafica del vecchio sistema: si riprogetta dopo il backend.
 
-## 17. Punti da confermare
+## 17. Indice dei punti aperti
 
-Nessun punto aperto: tutti i punti marcati [DA CONFERMARE] nella bozza iniziale sono stati confermati o modificati con il referente il 05/10/2026 e riportati nelle regole corrispondenti. Nuovi punti da confermare vanno aggiunti qui con lo stesso schema.
+Stato al 03/12/2026. I punti marcati [DA CONFERMARE] nella bozza iniziale sono stati chiusi il 05/10/2026. Questa sezione elenca ciò che resta da decidere, con il rimando alle regole che contengono il passaggio "da decidere" e alla voce di `EREDITATO_DA_DECIDERE.md` o della verifica di coerenza (numeri 1–18 e L1–L8, vedi `RIPRESA_LAVORI.md`). La colonna "Blocco" riporta la sequenza di lavoro proposta il 03/12/2026: è una proposta, non una decisione. Le decisioni prese sono registrate nelle regole e nella tabella "Domande chiuse" di `RIPRESA_LAVORI.md`.
 
-| Rif. | Domanda | Assunzione attuale |
-| --- | --- | --- |
+| Rif. | Questione aperta | Regole interessate | Blocco |
+| --- | --- | --- | --- |
+| 1, 9 (prima parte), 12 (prima parte), L4, L5, L8, A5, E-3 | Dettagli che sembrano già derivare da regole decise e vanno solo confermati: riformulazione di R-AUT-7; niente derivato per un ECN fuori progetto; E5 per revisioni approvate o superate; proponente diverso dal coordinatore; serializzazione delle decisioni come scelta implementativa; nessuna cancellazione da Django Admin; responsabile del documento e ruoli legacy non portati | R-AUT-7, R-ECN-1, R-VIS-7, R-ECN-3, R-ECN-9, P4, R-FIL-8, R-AUT-1, R-SCO-5 | 0 (conferme) |
+| E-1 | Modello di gruppi e permessi: assegnazione dell'abilitazione ad approvare, definizione tecnica dei ruoli con visibilità globale, dirigente autorizzato e permessi delle procedure di R-ECN-11, chi può proporre un ECN, chi può creare documenti fuori progetto, pool della CCB | R-DOC-7, R-VIS-2, R-ECN-3, R-ECN-11, R-DOC-5 | 1 |
+| E-4, E-5, E-6 | Resto di superuser e staff; vincoli della sigla operatore; altri ruoli che vedono le bozze fuori progetto | R-VIS-5, §3 | 1 |
+| E-7, 18 | Permesso per le revisioni superate e i documenti obsoleti, dentro e fuori progetto; se l'autore vede le proprie revisioni rifiutate | R-VIS-4, R-VIS-5 | 1 |
+| D2 (resto) | Elenco degli uffici con accesso per singolo progetto; capoprogetto fuori dai ruoli globali; meccanismo per progetto (consenti/nega, ereditarietà, scadenza) | R-VIS-2 | 1 |
+| B5 (resto) | Approvatore che perde abilitazione o visibilità mentre la richiesta è aperta | R-DOC-7 | 1 |
+| A3 | Schema delle etichette di revisione (REV A, B…; 00, 01…) e loro calcolo, anche per le copie nei derivati e la sanatoria | R-DOC-3, R-ESE-4 | 2 |
+| A4, 9 (seconda parte), L1 (resto) | Stati del documento: archiviato, documento mai emesso; come diventa obsoleto un documento fuori progetto; prima revisione fuori progetto creata per errore; bozze del piano di creazione da abbandonare (oggi solo E2) | R-DOC-2, R-DOC-3, R-DOC-5, R-PIA-7 | 2 |
+| R-DOC-13 | Se la bozza interrotta si può reinviare e se conta come bozza ai fini della sovrascrittura dei file; chi applica il suffisso `_rifiutata` | R-DOC-13, R-FIL-7 | 2 |
+| B0 (resto), A6 | Elenco unico degli esiti della richiesta; campi testuali di documento, revisione e decisione | R-DOC-7, R-DOC-11, R-DOC-12 | 2 |
+| A1, A2, A7 | Categorie e tipi documento come tabella; lunghezze di progressivo e tipo; dettagli della generazione del codice | R-COD-1, R-COD-2, R-COD-3 | 3 |
+| Esempio | Gli esempi con il codice `2606060Y1PRTL` non rispettano la struttura di R-COD-1: da verificare con il referente | R-ESE-4, R-FIL-7 | 3 |
+| F1 | Struttura dell'audit log | R-AUD-1, R-AUD-3 | 3 |
+| 13, 12 (resto) | File firmati di rappresentazione: stati, ereditarietà, copia nel derivato; dettagli di E5 (indicazione in deroga, contenuto precedente) | R-DOC-9, R-FIL-7, R-FIL-8, R-VIS-8 | 3 |
+| Alias | Se gli alias servono per casi diversi dal riuso e chi li gestisce; proposta da verificare sul ruolo del collegamento per datasheet e manuali | R-FIL-4, R-FIL-2 | 3 |
+| B2, B3, B4 | Note e scadenza della richiesta; allegati della richiesta; firma visiva | R-DOC-7, R-DOC-9 | 3 |
+| C1–C9 | Stati ed esiti dell'ECN (compresi quelli di R-ECN-11), motivazioni, commessa, classe e regola di voto della CCB, dossier, applicabilità, blocco in modifica, allegati | R-ECN-6, R-ECN-10, R-ECN-11 | 4 |
+| 4 | Quando è conclusa ciascuna voce, compresa la voce annullata o decaduta; criterio del ritardo; stato del piano di creazione | R-ECN-6, R-ESE-3, R-PRJ-7, R-AVA-2, R-PIA-8 | 4 |
+| L3 | Condizioni perché un documento entri in un piano | R-ECN-7, R-ESE-9 | 4 |
+| 10, 11 | E1 dopo il completamento; E1 ed E2 su voci già materializzate e non approvate | R-PIA-6, R-VIS-7 | 4 |
+| R-ECN-11 | Rapporto con E1; chi delibera l'aggiornamento se l'originario era stato approvato direttamente; voci complete o solo correzioni; R-ECN-7 durante l'istruttoria dell'aggiornato; richiesta in approvazione su una voce a cui si rinuncia; documento mai approvato | R-ECN-11, R-ECN-7, R-DOC-13 | 4 |
+| 2, 3, 5, 6, 7, 8 | Derivati: sigla delle copie invariate; chi scrive il piano del derivato in CCB; effetti di E6; derivati concorrenti sullo stesso collegamento; quale collegamento si sostituisce; derivato di un riutilizzabile con figli. Da verificare se il "secondo ECN che riesamina una delibera" di R-ECN-7 è coperto da R-ECN-11 | R-COD-4, R-ECN-4, R-PRJ-6, R-PRJ-7, R-PRJ-11, R-ESE-4 | 5 |
+| D1–D6 | Albero dei documenti fuori progetto, tipo progetto, commessa, versione e revisione manuali, snapshot, ricerca contestuale | R-PRJ-1, R-PRJ-6, R-PRJ-8 | 5 |
+| F2 (resto) | Sanatoria: S1–S11 | R-SCO-5, R-AUD-3 | 6 |
+| F3, F4, G1–G6 | Notifiche in-app ed email; infrastruttura, seed, interfaccia, test, dipendenze | — | 7 |

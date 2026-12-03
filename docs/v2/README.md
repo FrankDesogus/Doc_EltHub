@@ -4,7 +4,7 @@ Questa cartella contiene tutto ciò che serve per ricostruire da zero il Documen
 
 ## Ordine di lettura
 
-1. `SPECIFICA.md`: **fonte di verità**. Regole numerate del nuovo sistema e punti da confermare.
+1. `SPECIFICA.md`: **fonte di verità**. Regole numerate del nuovo sistema; la sezione 17 è l'indice dei punti ancora aperti.
 2. `GLOSSARIO.md`: significato preciso dei termini nuovi.
 3. `EREDITATO_DA_DECIDERE.md`: ciò che il vecchio sistema fa e su cui non c'è ancora una decisione.
 4. `STORICO_DECISIONI.md`: il recap del brainstorming, **solo come storia**. Contiene decisioni superate: in caso di contrasto vale sempre `SPECIFICA.md`.
@@ -12,8 +12,8 @@ Questa cartella contiene tutto ciò che serve per ricostruire da zero il Documen
 6. `RIPRESA_LAVORI.md`: a che punto è la sessione 2, cosa resta da decidere e come riprendere su un altro PC. **Da leggere per primo se si riprende un lavoro interrotto.**
 7. `STATO_DECISIONI_2026-10-19_verificato.docx`: documento stampabile per il referente, con decisioni prese, scelte aperte e verifica di coerenza della specifica.
 8. `analisi/`: analisi del vecchio codice per ogni voce dell'inventario e risultati della verifica di coerenza. Materiale di lavoro, non regole.
-9. `MAPPA_PROGETTO.html` e `MAPPA_PROGETTO.pdf`: mappa grafica del sistema nuovo, dello stato dei lavori e della proposta di sviluppo in quattro fasi. Versione online: https://claude.ai/artifact/TeSystvsq9z71We8cJdPo9 (privata, account del referente). Le fasi sono una proposta non ancora confermata.
-10. `DOMANDE_APERTE.docx`: tutte le domande ancora da decidere, con spiegazioni ed esempi, da stampare e compilare: i 18 punti della verifica di coerenza, le 8 lacune del vecchio codice, la Sanatoria e le 51 voci dell'inventario. Stessa numerazione della mappa. Generato da `analisi/` con lo script `analisi/strumenti/genera_domande_aperte.js`.
+9. `MAPPA_PROGETTO.html` e `MAPPA_PROGETTO.pdf`: mappa grafica del sistema nuovo, dello stato dei lavori e della proposta di sviluppo in quattro fasi. Versione online: https://claude.ai/artifact/TeSystvsq9z71We8cJdPo9 (privata, account del referente). Le fasi sono una proposta non ancora confermata. **Non aggiornato alle decisioni del 03/12/2026**: per lo stato vale `SPECIFICA.md` §17.
+10. `DOMANDE_APERTE.docx`: tutte le domande ancora da decidere, con spiegazioni ed esempi, da stampare e compilare: i 18 punti della verifica di coerenza, le 8 lacune del vecchio codice, la Sanatoria e le 51 voci dell'inventario. Stessa numerazione della mappa. Generato da `analisi/` con lo script `analisi/strumenti/genera_domande_aperte.js`. **Non aggiornato alle decisioni del 03/12/2026**: per lo stato vale `SPECIFICA.md` §17.
 
 ## Avvertenze per ogni sessione futura
 
