@@ -4,16 +4,21 @@ Questa cartella contiene tutto ciò che serve per ricostruire da zero il Documen
 
 ## Ordine di lettura
 
-1. `SPECIFICA.md`: **fonte di verità**. Regole numerate del nuovo sistema; la sezione 17 è l'indice dei punti ancora aperti.
-2. `GLOSSARIO.md`: significato preciso dei termini nuovi.
-3. `EREDITATO_DA_DECIDERE.md`: ciò che il vecchio sistema fa e su cui non c'è ancora una decisione.
-4. `STORICO_DECISIONI.md`: il recap del brainstorming, **solo come storia**. Contiene decisioni superate: in caso di contrasto vale sempre `SPECIFICA.md`.
-5. `PROMPT_SESSIONE_2.md`: il prompt con cui aprire la prossima sessione di lavoro.
-6. `RIPRESA_LAVORI.md`: a che punto è la sessione 2, cosa resta da decidere e come riprendere su un altro PC. **Da leggere per primo se si riprende un lavoro interrotto.**
-7. `STATO_DECISIONI_2026-10-19_verificato.docx`: documento stampabile per il referente, con decisioni prese, scelte aperte e verifica di coerenza della specifica.
+1. `RIPRESA_LAVORI.md`: a che punto sono i lavori, le quattro fasi di sviluppo e come riprendere. **Da leggere per primo.**
+2. `QUADRO_GENERALE.md`: il sistema nuovo in poche pagine, lo stato delle decisioni per fase e le priorità. Non contiene regole proprie.
+3. `SPECIFICA.md`: **fonte di verità**. Regole numerate del nuovo sistema; la sezione 17 è l'indice dei punti ancora aperti, ordinato per fase.
+4. `GLOSSARIO.md`: significato preciso dei termini nuovi.
+5. `EREDITATO_DA_DECIDERE.md`: ciò che il vecchio sistema fa, voce per voce, con la decisione presa o ancora da prendere.
+6. `REGISTRO_DECISIONI.md`: storico delle risposte del referente, con data. Utile per ricostruire il perché di una regola; in caso di contrasto vale `SPECIFICA.md`.
+7. `STORICO_DECISIONI.md`: il recap del brainstorming, **solo come storia**. Contiene decisioni superate.
 8. `analisi/`: analisi del vecchio codice per ogni voce dell'inventario e risultati della verifica di coerenza. Materiale di lavoro, non regole.
-9. `MAPPA_PROGETTO.html` e `MAPPA_PROGETTO.pdf`: mappa grafica del sistema nuovo, dello stato dei lavori e della proposta di sviluppo in quattro fasi. Versione online: https://claude.ai/artifact/TeSystvsq9z71We8cJdPo9 (privata, account del referente). Le fasi sono una proposta non ancora confermata. **Non aggiornato alle decisioni del 03/12/2026**: per lo stato vale `SPECIFICA.md` §17.
-10. `DOMANDE_APERTE.docx`: tutte le domande ancora da decidere, con spiegazioni ed esempi, da stampare e compilare: i 18 punti della verifica di coerenza, le 8 lacune del vecchio codice, la Sanatoria e le 51 voci dell'inventario. Stessa numerazione della mappa. Generato da `analisi/` con lo script `analisi/strumenti/genera_domande_aperte.js`. **Non aggiornato alle decisioni del 03/12/2026**: per lo stato vale `SPECIFICA.md` §17.
+
+Documenti non aggiornati, da rigenerare a Fase 1 chiusa (per lo stato vale `SPECIFICA.md` §17):
+
+- `PROMPT_SESSIONE_2.md`: prompt iniziale della sessione 2, **solo come storia**; il prompt corrente è in `RIPRESA_LAVORI.md`.
+- `STATO_DECISIONI_2026-10-19_verificato.docx`: documento stampabile per il referente, fermo al 19/10/2026.
+- `MAPPA_PROGETTO.html` e `MAPPA_PROGETTO.pdf`: mappa grafica del sistema nuovo e delle quattro fasi (ora confermate). Versione online: https://claude.ai/artifact/TeSystvsq9z71We8cJdPo9 (privata, account del referente). Ferma al 02/12/2026.
+- `DOMANDE_APERTE.docx`: le domande da decidere con spiegazioni ed esempi, generato con `analisi/strumenti/genera_domande_aperte.js`. Fermo al 02/12/2026.
 
 ## Avvertenze per ogni sessione futura
 
@@ -24,5 +29,5 @@ Questa cartella contiene tutto ciò che serve per ricostruire da zero il Documen
 ## Percorso previsto
 
 1. **Fatto, 05/10/2026.** Specifica, glossario, inventario e storico scritti nella sessione che ha condotto il brainstorming.
-2. **Sessione 2, in questa cartella, in corso.** Chiudere con il referente i punti da confermare della specifica (fatto il 05/10/2026) e le decisioni dell'inventario (in corso). Poi scrivere il `CLAUDE.md` del nuovo progetto, il modello dati e la roadmap del backend. Prompt in `PROMPT_SESSIONE_2.md`, stato in `RIPRESA_LAVORI.md`.
+2. **Sessione 2, in questa cartella, in corso.** Decisioni con il referente, fase per fase (quattro fasi confermate il 04/12/2026). Chiusa la Fase 1, si scrivono il `CLAUDE.md` del nuovo progetto, il modello dati e la roadmap del backend della Fase 1. Stato e prompt in `RIPRESA_LAVORI.md`.
 3. **Ricostruzione, in una cartella nuova e sorella**, per esempio `Doc_EltHub_v2`, con repository git nuovo. Si copiano lì i file di `docs/v2` e il nuovo `CLAUDE.md`. Non va usata una sottocartella di questo progetto, perché erediterebbe il vecchio `CLAUDE.md`.
