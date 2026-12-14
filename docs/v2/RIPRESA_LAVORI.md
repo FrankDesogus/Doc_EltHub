@@ -1,4 +1,4 @@
-# Ripresa lavori: stato al 04/12/2026
+# Ripresa lavori: stato al 14/12/2026
 
 Questo file serve a riprendere il lavoro in una nuova finestra di contesto, su qualunque PC. Le conversazioni di Claude Code restano sul PC dove sono avvenute: tutto ciò che serve per proseguire è in questa cartella e sul ramo `docs/v2-ricostruzione` di GitHub.
 
@@ -8,8 +8,28 @@ Questo file serve a riprendere il lavoro in una nuova finestra di contesto, su q
 - `SPECIFICA.md` è la fonte di verità. I punti ancora aperti sono nella sua **sezione 17**, ordinati per fase di sviluppo.
 - Ogni risposta del referente è registrata, con le sue parole, in `REGISTRO_DECISIONI.md`.
 - `QUADRO_GENERALE.md` riassume in poche pagine il sistema, lo stato delle decisioni e le priorità.
-- Il 03/12 e il 04/12/2026 il referente ha dato, una domanda per volta, oltre 60 risposte registrate: approvazioni, visibilità, libreria file, procedure ECN, permessi, stati ed etichette, codifica. Le quattro fasi di sviluppo sono confermate.
-- **Prossimo passo:** chiudere le domande residue della Fase 1 (`SPECIFICA.md` §17, Fase 1), poi scrivere `MODELLO_DATI.md` e `ROADMAP_BACKEND.md` della Fase 1. Lo sviluppo della Fase 1 può partire mentre si decidono le fasi successive.
+- **Dal 13/12/2026 il lavoro è diviso in thread**, cioè chat separate: regole, elenco dei thread e prompt iniziali sono in `INDICE_THREAD.md`. I thread di decisione scrivono un verbale in `verbali/`; solo il thread 0 «Regia» riporta i verbali negli altri file.
+- **Prossimo passo:** thread 1 «F1 · File di riferimento e allegati», ripartendo dal verbale del 14/12. Poi thread 2 (D1, D6) e thread 3 (modello dati e roadmap della Fase 1).
+
+## Dove ci siamo fermati (14/12/2026)
+
+**Decisione del 09/12/2026**, dopo un confronto del referente con i dirigenti (`SPECIFICA.md` sezione 12, R-ALL-1–R-ALL-4): ogni documento ha un solo file di riferimento, revisionato e approvato con il nostro flusso; documenti e progetti possono avere allegati, con una spunta alla creazione che dice se sono legati all'ECN; quelli legati all'ECN si caricano durante l'ECN e diventano approvati alla decisione positiva, con una revisione che avanza; quelli non legati si modificano in ogni momento, senza revisione, con un permesso. Il documento cliente diventa un allegato legato all'ECN. Le regole della libreria file e del documento cliente toccate da questa decisione sono segnate «da riallineare» (§17).
+
+**Discussione in corso, senza decisione** (`verbali/2026-12-14_thread1_nomi-allegati-cliente.md`): i file del cliente possono avere lo stesso nome a ogni revisione, mentre il nome di un file è quello del file caricato ed è univoco (R-FIL-3, R-FIL-6, R-FIL-7). Il referente non vuole soluzioni prese in prestito dalla deroga E5, che è un'emergenza, né nomi scelti da noi, perché le nomenclature dei clienti sono imprevedibili. Direzione proposta da Claude, da confermare: alla nuova versione è il vecchio file a cambiare nome con un suffisso, come per `_rifiutata`.
+
+**Domande in sospeso:**
+
+- nomi dei file del cliente (sopra): il referente condivide la direzione proposta?
+- thread 6: un allegato legato all'ECN diventa approvato anche con l'approvazione diretta del coordinatore, senza CCB (R-ECN-3)? Raccomandazione di Claude: sì;
+- ruolo «riferimento» dei datasheet: sospesa il 09/12, probabilmente superata dagli allegati.
+
+**Frasi aggiunte da Claude, in attesa che il referente le confermi o le tolga:**
+
+- R-DOC-15: le date degli eventi stanno sull'oggetto e le vede chi vede l'oggetto, indipendentemente dall'audit log;
+- R-DOC-7 (B5): un account disattivato non può accedere, quindi non decide e si sostituisce con E7;
+- R-ALL-3: «non li modifichiamo e non li revisioniamo noi», estesa a tutti gli allegati legati all'ECN, e la frase dell'esempio sulle revisioni dei nostri documenti che recepiscono la specifica.
+
+**Riordino del 14/12/2026, senza decisioni:** aggiornati `QUADRO_GENERALE.md` ed `EREDITATO_DA_DECIDERE.md`; R-AUD-4 spostata prima di R-AUD-5; marcata «Sostituita» la riga «Conferma dell'identità (durata)» del registro (punti 1, 2, 3, 6, 7 della sezione 6 di `INDICE_THREAD.md`).
 
 ## Sviluppo in quattro fasi (confermato il 04/12/2026)
 
@@ -17,10 +37,10 @@ Per costruire una fase bastano le risposte alle sue domande. Le domande aperte d
 
 | Fase | Contenuto | Stato delle decisioni |
 | --- | --- | --- |
-| 1. Nucleo | utenti e sigle, permessi individuali, codifica, documenti fuori progetto, revisioni, approvazioni, libreria file, audit log, Django Admin, deroga E7 | quasi chiusa: restano conferme semplici e pochi punti (audit log, file firmati, alias, note e allegati della richiesta, albero dei documenti fuori progetto, scelte tecniche) |
-| 2. Progetti ed ECN | piano di creazione, ECN con voci crea, revisiona, elimina, stati deciso e completato, chiusura parziale e ECN aggiornato, CCB, avanzamento, deroghe E1, E2, E4 | in parte decisa: restano stati ed esiti dell'ECN, regola di voto, conclusione delle voci, permessi di R-ECN-11 e altri punti |
+| 1. Nucleo | utenti e sigle, permessi individuali, codifica, documenti fuori progetto, revisioni, approvazioni, libreria file, file di riferimento e allegati, audit log, Django Admin, deroghe | riaperta in parte il 09/12: riallineare la libreria file agli allegati, nomi dei file del cliente, allegati non legati all'ECN; poi D1, D6 e le scelte tecniche (G, E-4) |
+| 2. Progetti ed ECN | piano di creazione, ECN con voci crea, revisiona, elimina, stati deciso e completato, chiusura parziale e ECN aggiornato, CCB, avanzamento, allegati legati all'ECN (ex documento cliente), deroghe E1, E2, E4 | in parte decisa: restano stati ed esiti dell'ECN, regola di voto, conclusione delle voci, permessi di R-ECN-11 e altri punti |
 | 3. Riutilizzabili e derivati | collegamenti padre→figlio, riutilizza, derivati, validità e sostituzione, deroghe E3 ed E6 | regole di base decise; aperti i casi di dettaglio dei derivati |
-| 4. Completamento | documenti cliente, file firmati, sanatoria, notifiche ed email | sanatoria decisa nell'impostazione; aperti S1–S11 e notifiche |
+| 4. Completamento | file firmati, sanatoria, notifiche ed email | sanatoria decisa nell'impostazione; aperti S1–S11 e notifiche |
 
 ## Obiettivi della sessione 2
 
@@ -46,7 +66,9 @@ Concordato nelle sessioni del 03 e 04/12/2026:
 | File | A cosa serve | Stato |
 | --- | --- | --- |
 | `SPECIFICA.md` | regole del sistema nuovo; §17 indice dei punti aperti per fase | fonte di verità |
-| `QUADRO_GENERALE.md` | il sistema, lo stato e le priorità in poche pagine | aggiornato al 04/12/2026 |
+| `QUADRO_GENERALE.md` | il sistema, lo stato e le priorità in poche pagine | aggiornato al 14/12/2026 |
+| `INDICE_THREAD.md` | divisione del lavoro in thread (chat separate), regole e prompt iniziali | dal 13/12/2026 |
+| `verbali/` | un verbale per sessione di ogni thread di decisione, da riportare dalla Regia | dal 13/12/2026 |
 | `GLOSSARIO.md` | significato dei termini | aggiornato |
 | `EREDITATO_DA_DECIDERE.md` | inventario del vecchio sistema con la decisione voce per voce | aggiornato |
 | `REGISTRO_DECISIONI.md` | registro cronologico delle risposte del referente | aggiornato |
@@ -126,19 +148,18 @@ Il testo delle domande brevi, delle note di verifica e della parte 3 è scritto 
    ```
 
    Se il repository non è ancora clonato: `git clone https://github.com/FrankDesogus/Doc_EltHub.git`, poi `git switch docs/v2-ricostruzione`.
-2. Se `git pull` segnala modifiche locali o conflitti in `docs/v2`, fermarsi e chiedere: vuol dire che su quel PC è stato fatto lavoro non ancora salvato.
+2. Se `git pull` segnala modifiche locali o conflitti in `docs/v2`, fermarsi e chiedere: vuol dire che su quel PC è stato fatto lavoro non ancora salvato. Sullo stesso PC dove si è lavorato per ultimo le modifiche non committate sono normali: non vanno scartate.
 3. Aprire Claude Code nella cartella del repository e incollare il prompt qui sotto.
 
 ## Prompt per la nuova finestra di contesto
 
+Dal 13/12/2026 i prompt iniziali sono in `INDICE_THREAD.md`, sezione 5: uno per il thread 0 «Regia» e uno, da adattare, per i thread di decisione. Per riprendere dal punto in cui ci siamo fermati, il prompt del thread 1 è:
+
 ```text
-Stai riprendendo la sessione 2 della ricostruzione da zero del Documentale ELT Hub.
-
-Leggi per intero, in quest'ordine: docs/v2/RIPRESA_LAVORI.md, docs/v2/QUADRO_GENERALE.md, docs/v2/SPECIFICA.md, docs/v2/GLOSSARIO.md, docs/v2/EREDITATO_DA_DECIDERE.md. Consulta docs/v2/REGISTRO_DECISIONI.md quando ti serve sapere perché e quando è stata presa una decisione.
-Le analisi del vecchio codice sono già fatte in docs/v2/analisi/: usale invece di rifarle, e torna al codice solo per verificare un punto. Il vecchio codice è in sola lettura; scrivi solo dentro docs/v2/.
-
-Prima di tutto controlla di essere sul ramo docs/v2-ricostruzione, allineato a origin, e dimmi l'ultimo commit.
-
-Poi proseguiamo con le domande aperte della fase indicata in SPECIFICA.md §17, con il metodo descritto in RIPRESA_LAVORI.md ("Metodo di lavoro con il referente"): una domanda per volta, con esempio, dipendenze e raccomandazione. Dopo ogni mia risposta aggiorna SPECIFICA.md, EREDITATO_DA_DECIDERE.md, GLOSSARIO.md e REGISTRO_DECISIONI.md e mostrami un riepilogo. Se una risposta contraddice una regola già scritta, segnalamelo con il riferimento R-…
-Non fare commit né push se non te lo chiedo.
+Questo è il thread 1 «F1 · File di riferimento e allegati» della ricostruzione del Documentale ELT Hub.
+Leggi docs/v2/INDICE_THREAD.md e seguine le regole. Ignora il CLAUDE.md della radice: descrive il vecchio sistema.
+Poi leggi docs/v2/RIPRESA_LAVORI.md, docs/v2/SPECIFICA.md (in particolare la sezione 11, la sezione 12 e §17), docs/v2/GLOSSARIO.md e i verbali in docs/v2/verbali/, a partire da 2026-12-14_thread1_nomi-allegati-cliente.md.
+Prima di tutto controlla di essere sul ramo docs/v2-ricostruzione, dimmi l'ultimo commit e se ci sono modifiche non committate in docs/v2.
+Poi riprendi la discussione sui nomi dei file del cliente da dove si è fermata, una domanda per volta, con esempio, dipendenze e raccomandazione. Ricorda: il nome di un file è il nome del file caricato (R-FIL-6, R-FIL-7) e la deroga E5 non va usata come modello.
+A fine sessione scrivi il verbale in docs/v2/verbali/ senza toccare gli altri file. Nessun commit né push se non te lo chiedo.
 ```

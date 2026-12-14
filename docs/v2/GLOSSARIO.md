@@ -6,11 +6,13 @@ Termini con un significato preciso in questo progetto. Una sessione nuova li dev
 | --- | --- |
 | **Abilitazione ad approvare** | Abilitazione individuale, distinta dalla visibilità, necessaria per essere indicati come approvatori. Per una revisione di progetto serve anche vedere il progetto. È un permesso assegnato alla persona, che solo superuser e admin assegnano o revocano (R-DOC-7). |
 | **Admin** | Account creato dal superuser dalla pagina `/admin` di Django, con i privilegi che il superuser gli assegna uno per uno, per operare quando il referente è assente. Sostituisce il vecchio ruolo staff (sezione 3). |
-| **Alias** | Nome alternativo, univoco, dato a un file della libreria. È un campo del file, non del collegamento. Il nome del file resta quello originale (R-FIL-4). |
+| **Allegato** | File di un documento o di un progetto diverso dal file di riferimento: applicazione o collegamento del documento. Alla creazione una spunta dice se è legato all'ECN (R-ALL-2). |
+| **Allegato legato all'ECN** | Allegato che non modifichiamo né revisioniamo: la nuova versione si carica durante l'ECN e diventa approvata alla decisione positiva della CCB, con il suo campo «revisione» che avanza. Comprende l'ex documento cliente (R-ALL-3). |
+| **Allegato non legato all'ECN** | Allegato senza revisione, modificabile in qualsiasi momento da chi ha il permesso previsto, per esempio il manuale d'istruzioni della Telecamera (R-ALL-4). |
 | **Altro (documento)** | Documento con categoria e sigla di tipo libere e codice scritto a mano, di cui il sistema controlla solo l'unicità (R-COD-9). |
 | **Approvatore** | Persona indicata nella richiesta di approvazione; solo gli approvatori indicati possono approvare. Deve avere l'abilitazione ad approvare e, per una revisione di progetto, vedere il progetto. L'autore può essere approvatore se indicato, ma non l'unico (R-DOC-7). |
 | **Autore** | Chi redige una revisione. Vive solo sulla revisione, è un solo campo e governa i permessi sulla bozza (sezione 10). Non esiste un responsabile fisso del documento (R-AUT-8). |
-| **Azioni di emergenza** | Gruppo Django che raccoglie i permessi di deroga E1–E7. Ogni deroga ha motivazione obbligatoria, audit log e marcatore "in deroga". Pensato per sparire con il tempo (R-VIS-7). |
+| **Azioni di emergenza** | Famiglia dei permessi di deroga E1–E7. Ciascuna deroga è un permesso individuale, assegnato alla persona da superuser o admin, senza gruppo. Ogni deroga ha motivazione obbligatoria, audit log e marcatore "in deroga". Pensato per sparire con il tempo (R-VIS-7). |
 | **Bozza interrotta** | Bozza nata da un ECN chiuso parzialmente o sostituito da un aggiornamento, oppure bozza del piano di creazione il cui documento viene eliminato da un ECN (R-PIA-7). Segue per quanto possibile il percorso delle revisioni rifiutate, con una nota sul motivo. È chiusa: non si modifica né si reinvia (R-DOC-13). |
 | **Capoprogetto** | Responsabile indicato su ogni progetto, nuovo o derivato. La sua sigla operatore forma il codice del progetto (R-COD-5). Non coincide necessariamente con chi crea il progetto o compila il piano. |
 | **Categoria** | Campo del documento usato come filtro di ricerca: oggi qualità e progetto, in futuro altre, aggiunte da `/admin` (R-COD-10). Non decide se il documento è di progetto, che dipende dall'appartenenza (R-COD-9, R-DOC-1). |
@@ -23,17 +25,18 @@ Termini con un significato preciso in questo progetto. Una sessione nuova li dev
 | **Deciso (ECN)** | L'istruttoria è chiusa e il piano è in esecuzione (R-ECN-6). |
 | **Delibera** | Il piano approvato in un ECN, dalla CCB o dal coordinatore. Resta integra nello storico anche quando l'ECN si chiude parzialmente o viene sostituito da un ECN aggiornato (R-ECN-11). |
 | **Derivato** | Progetto nuovo, con codice proprio, nato da un riutilizzabile perché in un certo impiego serve un contenuto diverso. Nasce solo da un piano (R-PRJ-6). |
-| **Documento cliente** | Documento fornito dal cliente, oggetto separato dai nostri documenti, mai approvato né revisionato da noi, con codice del cliente (sezione 12). |
+| **Documento cliente** | Documento fornito dal cliente. Dal 09/12/2026 non è più un oggetto separato: è un allegato legato all'ECN (R-ALL-3). Le vecchie regole R-CLI sono da riallineare (§17). |
 | **Documento fuori progetto** | Documento aziendale, di qualità, HR e simili, che non appartiene a un progetto. La sua prima revisione si crea direttamente (R-DOC-5). |
 | **Documento mai approvato** | Documento che non ha mai avuto una revisione approvata. Resta attivo, il suo codice resta consumato e gli utenti normali non lo vedono (R-DOC-2a). |
 | **ECN** | Engineering Change Notice: richiesta controllata di modifica. Unica via per le revisioni successive alla prima (P3). |
 | **ECN aggiornato** | ECN collegato a un ECN deliberato, creato in deroga per riesaminarne la delibera. Se viene approvato diventa il riferimento operativo e l'originario si chiude (R-ECN-11). |
 | **Etichetta di revisione** | Nome della revisione, nello schema numerico (00, 01…) o alfabetico (A, B…) scelto alla creazione del documento. La calcola il sistema; si inserisce a mano solo per i documenti sanati (R-DOC-3a, R-COD-8). |
+| **File di riferimento** | L'unico file a cui si riferisce un documento, revisionato con il nostro flusso durante un ECN e approvato con la richiesta di approvazione (R-ALL-1). |
 | **File scollegato** | File o segnaposto senza collegamenti a revisioni: lo vede, lo cerca e lo scarica solo chi lo ha creato o caricato (R-FIL-9). |
 | **Invariato** | Stato di default di ogni documento in un piano. Non si dichiara (R-PIA-2). |
 | **Libreria file** | Insieme di tutti i file fisici, ciascuno con identità propria, collegabili a più revisioni e documenti senza duplicazione (sezione 11). |
 | **Materializzazione** | Esecuzione automatica di un piano: creazione di documenti, bozze, copie, collegamenti (sezione 7). |
-| **Nome ufficiale** | Nome del file nella libreria, con la codifica aziendale. È univoco insieme agli alias e si conserva nel riuso e nella correzione dopo un rifiuto (R-FIL-4, R-FIL-5, R-FIL-7). |
+| **Nome ufficiale** | Nome del file nella libreria, con la codifica aziendale. È univoco, unico nome del file (non esistono alias), e si conserva nel riuso e nella correzione dopo un rifiuto (R-FIL-4, R-FIL-5, R-FIL-7). |
 | **Obsoleto (documento)** | Documento non più in uso nel suo insieme. Fuori progetto lo dichiara chi ha il permesso dedicato, indicando se serve il documento già approvato che lo sostituisce; nei progetti lo rende obsoleto la voce «da eliminare» di un ECN (R-DOC-2, R-ESE-3). Da non confondere con «superata». |
 | **Permesso operativo individuale** | Permesso assegnato alla singola persona da superuser o admin, non conferito dal ruolo aziendale: proporre e coordinare ECN, approvare, creare progetti e documenti fuori progetto, vedere lo storico, vedere le bozze fuori progetto, dichiarare obsoleto un documento fuori progetto (sezione 3). |
 | **Permesso «vedere lo storico»** | Permesso individuale unico per vedere tutto ciò che non è più in vigore, nei progetti e fuori: revisioni superate e documenti obsoleti (R-VIS-4). |

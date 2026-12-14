@@ -11,7 +11,8 @@ Questa cartella contiene tutto ciò che serve per ricostruire da zero il Documen
 5. `EREDITATO_DA_DECIDERE.md`: ciò che il vecchio sistema fa, voce per voce, con la decisione presa o ancora da prendere.
 6. `REGISTRO_DECISIONI.md`: storico delle risposte del referente, con data. Utile per ricostruire il perché di una regola; in caso di contrasto vale `SPECIFICA.md`.
 7. `STORICO_DECISIONI.md`: il recap del brainstorming, **solo come storia**. Contiene decisioni superate.
-8. `analisi/`: analisi del vecchio codice per ogni voce dell'inventario e risultati della verifica di coerenza. Materiale di lavoro, non regole.
+8. `INDICE_THREAD.md` e `verbali/`: dal 13/12/2026 il lavoro è diviso in thread (chat separate); l'indice ne dà regole e prompt iniziali, i verbali raccolgono l'esito di ogni sessione.
+9. `analisi/`: analisi del vecchio codice per ogni voce dell'inventario e risultati della verifica di coerenza. Materiale di lavoro, non regole.
 
 Documenti non aggiornati, da rigenerare a Fase 1 chiusa (per lo stato vale `SPECIFICA.md` §17):
 
