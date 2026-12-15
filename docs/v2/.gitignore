@@ -1,0 +1,6 @@
+# File di blocco di Word e Office, creati mentre un documento è aperto
+~$*
+
+# Dipendenze degli script in analisi/strumenti, si ricreano con npm install
+node_modules/
+package-lock.json

@@ -1,0 +1,219 @@
+[
+ {
+  "titolo": "Nome e alias: spazio di unicità non definito tra loro",
+  "regole": [
+   "R-FIL-3",
+   "R-FIL-4",
+   "R-FIL-6",
+   "R-FIL-7",
+   "R-FIL-10",
+   "GLOSSARIO: Alias"
+  ],
+  "tipo": "ambiguita",
+  "descrizione": "R-FIL-3 rende univoco il nome del file, R-FIL-4 rende univoci gli alias \"anch'essi\", ma nessuna regola dice se nome e alias condividono lo stesso spazio di unicità. R-FIL-10 cerca \"per nome o alias\" ma offre la riga Crea solo se nessun file ha \"esattamente quel nome\": alla lettera un alias non blocca la creazione di un segnaposto con la stessa stringa. Lo stesso buco vale per R-FIL-6 (il segnaposto assume il nome del file caricato: e se coincide con un alias di un altro file?) e per R-FIL-7 (il nome segue il nuovo file dopo una sovrascrittura).",
+  "esempio": "Il file \"schema_tc.pdf\" (Schema elettrico della Telecamera) ha alias \"Schema elettrico Telecamera.pdf\". Nella bozza di Alfa l'autore digita \"Schema elettrico Telecamera.pdf\": il selettore mostra il file trovato per alias e, insieme, la riga Crea perché nessun file ha quel nome. Se crea il segnaposto, due file rispondono alla stessa stringa. Il test \"creare un segnaposto con nome uguale a un alias esistente\" non ha un esito definito; idem \"caricare in un segnaposto un file il cui nome coincide con un alias altrui\".",
+  "proposta_minima": "Aggiungere a R-FIL-4: \"Nomi e alias condividono un unico spazio di unicità: un alias non può coincidere con il nome o con un alias di un altro file, e un nome (anche quello assunto da un segnaposto al caricamento, R-FIL-6, o dopo una sovrascrittura, R-FIL-7) non può coincidere con un alias esistente\". In R-FIL-10 leggere \"quel nome\" come \"quel nome o alias\"."
+ },
+ {
+  "titolo": "\"Nome immutabile dopo il caricamento\" contro \"il nome segue il nuovo file\"",
+  "regole": [
+   "R-FIL-7",
+   "R-FIL-3",
+   "R-FIL-4",
+   "R-FIL-6",
+   "GLOSSARIO: Alias"
+  ],
+  "tipo": "contraddizione",
+  "descrizione": "R-FIL-7, primo punto: \"Dopo il caricamento il nome è immutabile\". Secondo punto: sovrascrivendo un file collegato solo a bozze \"il nome segue il nuovo file\". Glossario, voce Alias: \"Il nome del file resta quello originale\". Prese alla lettera non possono valere tutte e tre. Inoltre non è detto che fine fa il nome precedente dopo la sovrascrittura (si libera ai fini di R-FIL-3 oppure diventa alias?) né se gli alias già dati sopravvivono.",
+  "esempio": "Per la bozza dello Schema elettrico di Alfa l'autore carica \"26030301PTRL REV.B.pdf\" (sigla tipo sbagliata) e poi lo sovrascrive con \"26030301PRTL REV.B.pdf\". Un test del primo punto di R-FIL-7 pretende che il nome resti \"...PTRL...\", un test del secondo punto che diventi \"...PRTL...\". Dopo la sovrascrittura, un terzo file può chiamarsi \"26030301PTRL REV.B.pdf\"? Se il vecchio nome diventasse alias, l'errore continuerebbe a comparire nel selettore R-FIL-10.",
+  "proposta_minima": "Riformulare il primo punto di R-FIL-7: \"Il nome non si rinomina mai direttamente; cambia solo per riempimento di un segnaposto (R-FIL-6) o per sovrascrittura ammessa (secondo punto ed E5). Il nome precedente si libera e non diventa alias; gli alias esistenti restano\". Allineare la voce Alias del glossario: \"il nome resta quello del file caricato, non dell'alias\"."
+ },
+ {
+  "titolo": "R-FIL-5 (stesso contenuto): esito nel backend non definito",
+  "regole": [
+   "R-FIL-5",
+   "R-FIL-6",
+   "R-FIL-7",
+   "R-SCO-4",
+   "R-AUD-1"
+  ],
+  "tipo": "ambiguita",
+  "descrizione": "\"Il sistema propone di collegare il file esistente aggiungendo il nuovo nome come alias\" descrive un dialogo di interfaccia, ma la prima fase è solo backend (R-SCO-4) e un servizio deve avere un esito deterministico. Non è definito: cosa succede se la proposta è rifiutata (duplicato fisico ammesso o vietato); se il controllo dell'hash vale anche per il riempimento di un segnaposto (R-FIL-6) e per la sovrascrittura (R-FIL-7); se l'alias aggiunto in questo modo scrive l'audit (R-AUD-1 cita solo caricamenti e sovrascritture).",
+  "esempio": "L'autore della bozza \"Schema meccanico\" di Beta carica \"piastra_base_v2.dwg\", identico per hash a \"piastra_base.dwg\" già collegato a un documento approvato di Alfa. Il servizio di upload deve rifiutare indicando il file esistente, creare un secondo file fisico, o aggiungere l'alias da solo? Un test non può scegliere.",
+  "proposta_minima": "Precisare in R-FIL-5: \"Nel backend un caricamento con hash già presente fallisce indicando il file esistente; ripetendo l'operazione con l'opzione 'collega esistente' il nome viene aggiunto come alias (voce di audit). Il controllo vale anche per riempimento di segnaposto e sovrascrittura\". In alternativa dichiarare esplicitamente che il duplicato fisico è ammesso se l'utente lo vuole."
+ },
+ {
+  "titolo": "Chi può caricare, riempire e sovrascrivere: file condiviso tra bozze di autori diversi",
+  "regole": [
+   "R-FIL-7",
+   "R-AUT-4",
+   "R-FIL-1",
+   "R-FIL-6",
+   "R-FIL-9",
+   "R-VIS-1",
+   "R-VIS-6",
+   "R-VIS-7"
+  ],
+  "tipo": "caso_non_coperto",
+  "descrizione": "La sezione 13 non dice chi può creare segnaposto, caricare contenuto, aggiungere alias o sovrascrivere un file. R-FIL-7 ammette la sovrascrittura \"finché il file è collegato solo a bozze\" senza dire di chi siano le bozze: un file condiviso tra bozze di autori diversi (riuso incoraggiato da R-FIL-9) può essere sovrascritto da uno dei due cambiando il contenuto della bozza dell'altro, contro R-AUT-4 che riserva all'autore la modifica della propria bozza. In assenza di regola, anche chi vede soltanto il progetto (R-VIS-1) potrebbe sovrascrivere.",
+  "esempio": "Rossi crea il segnaposto \"piastra_base.dwg\" per la sua bozza in Alfa. Bianchi, autore di una bozza in Beta, collega lo stesso segnaposto, carica il contenuto e poi lo sovrascrive con una piastra diversa. La bozza di Rossi cambia senza che Rossi abbia agito: R-FIL-7 lo consente (il file è collegato solo a bozze), R-AUT-4 no. Il test \"Bianchi sovrascrive un file collegato anche a una bozza di Rossi\" non ha esito.",
+  "proposta_minima": "Aggiungere a R-FIL-7: \"Riempire un segnaposto o sovrascrivere un file collegato solo a bozze è riservato a chi è autore di tutte le bozze collegate (a chi lo ha caricato, se non è collegato ad alcuna revisione). Se a un'altra bozza serve un contenuto diverso, si crea un nuovo segnaposto\". Aggiungere in sezione 13 una riga che dica chi può creare segnaposto, caricare file e aggiungere alias."
+ },
+ {
+  "titolo": "R-FIL-9 \"nei limiti dei permessi\": nessuna regola sui permessi di lettura dei file",
+  "regole": [
+   "R-FIL-9",
+   "R-FIL-10",
+   "R-FIL-1",
+   "R-VIS-1",
+   "R-VIS-2"
+  ],
+  "tipo": "caso_non_coperto",
+  "descrizione": "R-FIL-9 limita la ricerca \"nei limiti dei permessi\", ma il file non appartiene a una revisione (R-FIL-1) e nessuna regola dice da cosa derivino i permessi su un file: dalle revisioni che lo collegano, da chi lo ha caricato, dal progetto? Un segnaposto mai collegato chi lo vede? Lo scopo dichiarato (le piastre si usano su molti progetti) spinge verso la visibilità globale della libreria, \"nei limiti dei permessi\" verso quella per progetto. R-VIS-2 rinvia il modello di visibilità dei progetti, non la sua derivazione sui file: il test del selettore R-FIL-10 non è scrivibile.",
+  "esempio": "Rossi vede solo Beta. \"piastra_base.dwg\" è collegato solo a \"Schema meccanico\" rev A, approvata, di Alfa. Dalla bozza di Beta Rossi cerca \"piastra\": il file compare o no? E il segnaposto \"staffa.dwg\", creato da Bianchi e non ancora collegato a nulla, compare a Rossi?",
+  "proposta_minima": "Aggiungere a R-FIL-9 una frase che fissi la derivazione, per esempio: \"Un file è trovabile e scaricabile da chi vede almeno una revisione che lo collega; un file non collegato ad alcuna revisione è visibile solo a chi lo ha caricato\". Se l'obiettivo del riuso richiede di più, scrivere invece: \"La libreria è visibile per intero a chi vede almeno un progetto; i permessi limitano documenti e revisioni, non i file\"."
+ },
+ {
+  "titolo": "Rappresentazione firmata: quando si allega, ereditarietà, copia nel derivato, segnaposto e correzione",
+  "regole": [
+   "R-DOC-9",
+   "R-DOC-8",
+   "R-FIL-2",
+   "R-ESE-2",
+   "R-ESE-4",
+   "R-FIL-7",
+   "R-VIS-7 (E5)"
+  ],
+  "tipo": "caso_non_coperto",
+  "descrizione": "Fermo restando campo dedicato o ruolo (DA CONFERMARE), R-DOC-9 non dice in quale stato della revisione si allega il documento firmato. Un firmato esiste solo dopo l'approvazione, quindi va scritto su una revisione approvata, mentre nessuna regola ammette modifiche a una revisione approvata. Non è detto se il collegamento si eredita nella bozza successiva (R-FIL-2 e R-ESE-2 ereditano \"i collegamenti\") né se la copia invariata di un derivato (R-ESE-4, \"collega gli stessi file fisici\") lo porta con sé. Infine, essendo un file collegato a una revisione approvata, un PDF firmato caricato per errore si corregge solo con E5 (R-FIL-7): va detto se è voluto. R-DOC-8 non dice se un segnaposto in quel campo blocca l'invio.",
+  "esempio": "Schema elettrico della Telecamera, rev A approvata; si allega \"schema_tc_firmato.pdf\". Un ECN apre la bozza rev B, che eredita i collegamenti: eredita anche il firmato di rev A? Il derivato Telecamera-Beta copia lo Schema invariato: la copia porta \"schema_tc_firmato.pdf\", che riporta il codice del documento originale e non quello della copia? Il PDF caricato era quello sbagliato: serve E5 per sostituirlo?",
+  "proposta_minima": "Aggiungere a R-DOC-9: \"Si allega o si sostituisce solo su una revisione approvata [oppure: in qualunque stato]; non si eredita nella revisione successiva (R-ESE-2, R-FIL-2) e non si copia nel derivato (R-ESE-4); la sua sostituzione segue R-FIL-7 e quindi E5\" oppure dichiarare l'eccezione. Precisare in R-DOC-8 se il campo è soggetto al blocco dei segnaposto."
+ },
+ {
+  "titolo": "Documento cliente in ECN: R-CLI-2 \"subito attiva\" contro R-CLI-4 \"alla decisione\"; manca la voce di esecuzione; ECN rifiutato contro P4",
+  "regole": [
+   "R-CLI-2",
+   "R-CLI-4",
+   "R-CLI-7",
+   "R-PIA-4",
+   "R-ECN-2",
+   "R-ECN-5",
+   "sezione 7 (R-ESE-1...R-ESE-9)",
+   "P4"
+  ],
+  "tipo": "contraddizione",
+  "descrizione": "R-CLI-2 afferma senza marcatore che una nuova revisione cliente \"diventa subito attiva\". L'assunzione di R-CLI-4 dice invece \"alla decisione positiva\" dell'ECN: se confermata, R-CLI-2 diventa falsa per il caso ECN. In entrambi i casi la sezione 7 non contiene alcuna regola che materializzi la voce R-PIA-4 (crea documento cliente, carica nuova revisione cliente), mentre R-ECN-5 dice che alla decisione \"la delibera viene eseguita\". Per l'ECN rifiutato, P4 vieta di cancellare: la revisione cliente caricata e mai attivata deve avere uno stato e una visibilità (R-CLI-7) che oggi non esistono.",
+  "esempio": "ECN su Alfa: il coordinatore carica la rev 2 della spec cliente \"SPC-ALFA-01\" (R-CLI-4) e la voce \"Schema elettrico da revisionare\" la cita (R-PIA-5). Per R-CLI-2 la rev 2 è già attiva per chi vede Alfa; per l'assunzione di R-CLI-4 lo diventa alla decisione. La CCB rifiuta: la rev 2 resta attiva? Va nello storico senza essere mai stata attiva? Sparisce, cosa vietata da P4?",
+  "proposta_minima": "Riscrivere R-CLI-2: \"Nel piano di creazione la revisione cliente è attiva dalla creazione del progetto; in un ECN lo diventa alla materializzazione della delibera (R-ECN-5)\". Aggiungere in sezione 7 una voce \"R-ESE-x Documenti cliente: la voce R-PIA-4 attiva la revisione cliente e manda la precedente nello storico\". Aggiungere alla revisione cliente gli stati \"caricata, non attiva\" (ECN in corso) e \"annullata\" (ECN rifiutato), visibili come il resto dell'ECN. Resta subordinato alla conferma di R-CLI-4."
+ },
+ {
+  "titolo": "File dei documenti cliente: dentro o fuori la libreria",
+  "regole": [
+   "R-FIL-11",
+   "R-FIL-1",
+   "R-FIL-3",
+   "R-FIL-7",
+   "R-FIL-8",
+   "R-FIL-9",
+   "R-FIL-10",
+   "R-CLI-2"
+  ],
+  "tipo": "ambiguita",
+  "descrizione": "R-FIL-11 vieta di collegare \"i file dei documenti cliente\" ai nostri documenti, il che lascia intendere che siano oggetti della libreria. Ma allora R-FIL-3 (nome univoco in tutta la libreria) li coinvolge, R-FIL-10 li mostra nel selettore pur non potendoli collegare, e R-FIL-7 e R-FIL-8 ragionano su revisioni \"approvate o superate\", stati che una revisione cliente non ha (R-CLI-2: attiva, storico). Se invece stanno fuori dalla libreria, nessuna regola dice come sono conservati e se sono immutabili.",
+  "esempio": "Il cliente di Alfa manda \"Specifica.pdf\"; il cliente di Beta manda un'altra \"Specifica.pdf\". Con la libreria unica il secondo caricamento è rifiutato (R-FIL-3). Cercando \"Specifica\" dalla bozza dello Schema elettrico il selettore mostra il file cliente, che però R-FIL-11 non lascia collegare. Il file della revisione cliente attiva è sovrascrivibile? Per R-FIL-7 sì, perché non è collegato a una revisione \"approvata\".",
+  "proposta_minima": "Aggiungere a R-FIL-11 una delle due frasi: \"I file cliente sono oggetti della libreria con flag 'cliente': esclusi dal selettore R-FIL-10, soggetti a R-FIL-3, trattati come collegati a revisione approvata ai fini di R-FIL-7 e R-FIL-8\" oppure \"I file cliente non sono oggetti della libreria: sono allegati immutabili della revisione cliente e le regole R-FIL non li riguardano\"."
+ },
+ {
+  "titolo": "Documenti cliente nel derivato e riferimenti a documenti cliente di altri progetti",
+  "regole": [
+   "R-CLI-1",
+   "R-CLI-4",
+   "R-CLI-8",
+   "R-PIA-5",
+   "R-ESE-4"
+  ],
+  "tipo": "caso_non_coperto",
+  "descrizione": "R-ESE-4 descrive il derivato \"per ogni documento del progetto di origine\", ma il documento cliente non è un documento (R-CLI-1) e può nascere solo da un piano di creazione o da un ECN (R-CLI-4): non è detto se i documenti cliente dell'origine passano al derivato. R-PIA-5 e R-CLI-8 fanno riferire una voce al documento cliente \"da cui nasce la richiesta\" senza dire di quale progetto può essere, mentre R-CLI-1 lo rende proprietà di un progetto.",
+  "esempio": "La Telecamera ha il documento cliente \"SPEC-CAM-7\". La CCB decide il derivato Telecamera-Beta sotto Beta, spinto dalla spec cliente di Beta \"SPC-BETA-02\". Il derivato eredita SPEC-CAM-7? La voce \"Schema elettrico da revisionare\" del derivato può riferirsi a SPC-BETA-02, che appartiene a Beta e non al derivato?",
+  "proposta_minima": "Aggiungere a R-ESE-4 un punto \"documenti cliente dell'origine: [non copiati | riferiti allo stesso oggetto]\" e a R-PIA-5: \"il documento cliente riferito può appartenere al progetto della voce o a uno dei suoi padri\"."
+ },
+ {
+  "titolo": "\"Storico di un progetto\": documenti obsoleti, revisioni rifiutate e revisioni cliente precedenti",
+  "regole": [
+   "R-VIS-4",
+   "R-VIS-1",
+   "R-VIS-5",
+   "R-ESE-3",
+   "R-PIA-6",
+   "R-ESE-8",
+   "R-CLI-2",
+   "R-CLI-7"
+  ],
+  "tipo": "ambiguita",
+  "descrizione": "R-VIS-4 definisce lo storico come \"le revisioni superate\". Un progetto accumula però anche documenti obsoleti (R-ESE-3, R-PIA-6), revisioni rifiutate in attesa di correzione (R-ESE-8) e revisioni cliente precedenti, che R-CLI-2 chiama \"storico del progetto\" mentre R-CLI-7 rende il documento cliente visibile a chiunque veda il progetto. Per i documenti fuori progetto gli obsoleti richiedono un permesso dedicato (R-VIS-5); per i documenti di progetto non è detto nulla.",
+  "esempio": "Rossi vede Alfa ma non ha il permesso storico. Lo Schema elettrico di Alfa è diventato obsoleto con un ECN; la spec cliente è alla rev 3. Rossi vede lo Schema obsoleto? Vede la rev 2 della spec cliente (R-CLI-7 dice sì, R-CLI-2 più R-VIS-4 dicono no)? Vede la bozza rifiutata dello Schema meccanico, che è avanzamento per R-VIS-1?",
+  "proposta_minima": "Riscrivere R-VIS-4: \"Lo storico di un progetto comprende le revisioni superate, i documenti obsoleti e le revisioni cliente non più attive; vederlo è un permesso separato. Le revisioni rifiutate in attesa di correzione fanno parte dell'avanzamento (R-VIS-1)\". In R-CLI-7: \"la revisione cliente attiva è visibile a chiunque veda il progetto\"."
+ },
+ {
+  "titolo": "R-VIS-5 fuori progetto: \"revisioni obsolete\", superate, rifiutate e \"approvatori assegnati\" a una bozza",
+  "regole": [
+   "R-VIS-5",
+   "R-VIS-4",
+   "R-DOC-2",
+   "R-DOC-3",
+   "R-DOC-7",
+   "R-ESE-8"
+  ],
+  "tipo": "ambiguita",
+  "descrizione": "R-VIS-5 parla di \"revisioni obsolete\", ma obsoleto è uno stato del documento (R-DOC-2), non della revisione (R-DOC-3). Non dice chi vede le revisioni superate fuori progetto: R-VIS-4 vale solo per \"un progetto\". Dice che le bozze sono visibili \"all'autore e agli approvatori assegnati\", ma gli approvatori si indicano nella richiesta (R-DOC-7), quando la revisione è già \"in approvazione\", stato che R-VIS-5 non nomina. E una revisione rifiutata non è più \"bozza\": alla lettera l'autore non la vede, ma deve correggerla e reinviarla (R-ESE-8). Il punto su quali altri ruoli vedano le bozze resta rinviato (E-1) e non è toccato.",
+  "esempio": "Procedura qualità \"PQ-07\" fuori progetto, rev B rifiutata. L'autore Rossi apre il documento: vede la rev B per correggerla? Dopo l'approvazione della rev C, un utente normale vede la rev A superata? Il responsabile qualità, non approvatore, vede la rev C in approvazione?",
+  "proposta_minima": "Riformulare R-VIS-5: \"Gli utenti normali vedono solo l'ultima revisione approvata dei documenti attivi. Bozze, revisioni in approvazione e rifiutate sono visibili all'autore e, dalla richiesta in poi, agli approvatori indicati. Revisioni superate e documenti obsoleti richiedono il permesso storico di R-VIS-4 (o uno dedicato)\". Sostituire \"revisioni obsolete\" con \"documenti obsoleti\"."
+ },
+ {
+  "titolo": "Visibilità del derivato non ancora valido",
+  "regole": [
+   "R-VIS-1",
+   "R-VIS-3",
+   "R-PRJ-7",
+   "R-AVA-2"
+  ],
+  "tipo": "caso_non_coperto",
+  "descrizione": "R-VIS-3 estende la visibilità ai riutilizzabili \"inclusi\". Un derivato deciso da ECN non è incluso finché non diventa valido (R-PRJ-7), ma il padre deve mostrarne l'avanzamento. R-VIS-1 lega l'avanzamento alla visibilità del progetto, comprese le bozze e il loro contenuto: non è detto se chi vede il padre vede il derivato in corso come progetto, bozze comprese, o solo la riga di avanzamento. R-VIS-2 rinvia il modello di concessione, non questo caso.",
+  "esempio": "La CCB decide il derivato Telecamera-Beta sotto Beta. Bianchi vede Beta. Apre l'avanzamento, trova \"Schema elettrico: in bozza\" e clicca: può aprire la bozza e i suoi file? Prima della validità il derivato non è \"incluso\" in Beta.",
+  "proposta_minima": "Aggiungere a R-VIS-3: \"Vale anche per un derivato in corso di completamento, dal momento della decisione, nel padre indicato dalla delibera\"."
+ },
+ {
+  "titolo": "E5: \"approvata\" nella tabella contro \"approvata o superata\" in R-FIL-7; effetto su file condivisi",
+  "regole": [
+   "R-VIS-7 (E5)",
+   "R-FIL-7",
+   "R-FIL-8",
+   "R-FIL-2",
+   "R-ESE-4",
+   "R-VIS-8",
+   "R-AUD-1",
+   "R-AUD-2"
+  ],
+  "tipo": "contraddizione",
+  "descrizione": "R-FIL-7 e R-FIL-8 parlano di file collegati a una revisione \"approvata o superata\"; la tabella di R-VIS-7 definisce E5 solo per \"approvata\". Con un permesso distinto per deroga, il test \"sovrascrivere un file collegato solo a revisioni superate\" non ha una regola. Inoltre, poiché i file sono condivisi (R-FIL-2, R-ESE-4), una sovrascrittura E5 cambia il contenuto di tutte le revisioni approvate che collegano il file, anche in altri progetti: R-VIS-8 chiede il marcatore \"sull'oggetto\" senza dire quali oggetti, e R-AUD-1 non dice cosa deve elencare la voce.",
+  "esempio": "\"schema_tc.pdf\" è collegato a Schema elettrico rev A della Telecamera (superata dopo la rev B) e alla copia invariata approvata nel derivato Telecamera-Beta. Chi ha E5 lo sovrascrive: per la tabella non servirebbe E5 sul lato Telecamera (rev A è superata), per R-FIL-7 sì. Dopo, il documento di Telecamera-Beta ha un contenuto diverso da quello approvato: dove compare \"eseguito in deroga\"?",
+  "proposta_minima": "Allineare la tabella: \"E5 Sovrascrivere un file collegato a una revisione approvata o superata\". Aggiungere a R-VIS-8 e R-AUD-2 per E5: \"la voce di audit elenca tutte le revisioni collegate al file e il marcatore compare su ciascuna di esse, oltre che sul file\"."
+ },
+ {
+  "titolo": "Sovrapposizioni tra deroghe: E2 contro E3, E1/E2 contro E4",
+  "regole": [
+   "R-VIS-7 (E1, E2, E3, E4)",
+   "R-PRJ-4",
+   "R-PIA-6",
+   "R-PIA-5",
+   "R-AUT-1",
+   "R-AUT-5",
+   "R-AVA-2",
+   "R-COD-6"
+  ],
+  "tipo": "ambiguita",
+  "descrizione": "E2 copre \"tutto ciò che è stato scritto alla creazione di un progetto, esclusi i codici già staccati\": alla lettera include il flag riutilizzabile, che R-PRJ-4 riserva a E3, e il capoprogetto. E1 ed E2 permettono di correggere una voce del piano, compreso l'\"autore assegnato\" (R-PIA-5); se la voce è già materializzata l'autore vive sulla revisione (R-AUT-1) e cambiarlo è una riassegnazione riservata a E4 (R-AUT-5). Con un permesso distinto per deroga, un utente con E2 ma non E3, o con E1 ma non E4, ha due esiti possibili e l'avanzamento (R-AVA-2) ha due fonti per l'autore.",
+  "esempio": "Alfa è nato non riutilizzabile; Rossi ha solo E2 e lo marca riutilizzabile \"correggendo l'istruttoria di creazione\": ammesso? Oppure: ECN deciso su Alfa, voce \"Schema elettrico da revisionare, autore Bianchi\" già materializzata; Bianchi lascia l'azienda; Rossi con E1 cambia l'autore della voce in Verdi. La bozza cambia autore senza E4? L'avanzamento mostra l'autore della voce o quello della revisione?",
+  "proposta_minima": "Aggiungere a R-VIS-7: \"Le deroghe sono esclusive: E2 non copre il flag riutilizzabile (E3) né i codici; E1 ed E2 non cambiano l'autore di una voce già materializzata, che dopo la materializzazione si legge dalla revisione (R-AUT-1) e si cambia solo con E4\". Precisare se E2 comprende il capoprogetto, fermo restando che il codice non cambia (R-COD-6)."
+ }
+]

@@ -1,0 +1,9 @@
+.ua/
+node_modules/
+__pycache__/
+.venv/
+venv/
+.idea/
+.env
+*.sqlite3
+~$*
